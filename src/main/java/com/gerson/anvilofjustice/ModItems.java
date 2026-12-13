@@ -1,0 +1,23 @@
+package com.gerson.anvilofjustice;
+
+import net.minecraft.world.item.Item;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public class ModItems {
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(ForgeRegistries.ITEMS, AnvilOfJusticeMod.MODID);
+
+    public static final RegistryObject<Item> ANVIL_OF_JUSTICE =
+            ITEMS.register("anvil_of_justice", () -> new AnvilOfJusticeItem(AnvilOfJusticeItem.AnvilTier.NORMAL));
+
+    public static final RegistryObject<Item> ANVIL_OF_JUSTICE_REQUIEM =
+            ITEMS.register("anvil_of_justice_requiem", () -> new AnvilOfJusticeItem(AnvilOfJusticeItem.AnvilTier.REQUIEM));
+
+    public static final RegistryObject<Item> UNDYING_ANVIL_OF_JUSTICE =
+            ITEMS.register("undying_anvil_of_justice", () -> new AnvilOfJusticeItem(AnvilOfJusticeItem.AnvilTier.UNDYING));
+
+    public static final RegistryObject<Item> TRUE_ANVIL_OF_JUSTICE =
+            ITEMS.register("true_anvil_of_justice", () -> new AnvilOfJusticeItem(AnvilOfJusticeItem.AnvilTier.TRUE));
+}

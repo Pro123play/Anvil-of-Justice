@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.gerson.anvilofjustice.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "anvilofjustice.refmap.json",
+  "mixins": [
+    "SoundSourceMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

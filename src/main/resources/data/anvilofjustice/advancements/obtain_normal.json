@@ -1,0 +1,23 @@
+{
+  "parent": "anvilofjustice:root",
+  "display": {
+    "icon": {
+      "item": "anvilofjustice:anvil_of_justice"
+    },
+    "title": {
+      "translate": "advancements.anvilofjustice.obtain_normal.title"
+    },
+    "description": {
+      "translate": "advancements.anvilofjustice.obtain_normal.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

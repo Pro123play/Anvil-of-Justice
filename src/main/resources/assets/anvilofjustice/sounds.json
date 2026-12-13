@@ -1,0 +1,22 @@
+{
+  "anvil_of_justice_orig": {
+    "sounds": [
+      { "name": "anvilofjustice:anvil_of_justice_orig", "stream": true }
+    ]
+  },
+  "requiem_more_jojo": {
+    "sounds": [
+      { "name": "anvilofjustice:anvil_of_justice_requiem_jojo", "stream": true }
+    ]
+  },
+  "requiem_epic": {
+    "sounds": [
+      { "name": "anvilofjustice:anvil_of_justice_requiem_epic", "stream": true }
+    ]
+  },
+  "anvil_of_justice_ancient": {
+    "sounds": [
+      { "name": "anvilofjustice:anvil_of_justice_antient", "stream": true }
+    ]
+  }
+}

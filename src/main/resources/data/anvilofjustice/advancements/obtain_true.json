@@ -1,0 +1,23 @@
+{
+  "parent": "anvilofjustice:obtain_requiem",
+  "display": {
+    "icon": {
+      "item": "anvilofjustice:true_anvil_of_justice"
+    },
+    "title": {
+      "translate": "advancements.anvilofjustice.obtain_true.title"
+    },
+    "description": {
+      "translate": "advancements.anvilofjustice.obtain_true.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
