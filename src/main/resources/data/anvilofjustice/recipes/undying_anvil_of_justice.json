@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DTD",
+    "TRT",
+    "DTD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "T": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "R": {
+      "item": "anvilofjustice:anvil_of_justice_requiem"
+    }
+  },
+  "result": {
+    "item": "anvilofjustice:undying_anvil_of_justice",
+    "count": 1
+  }
+}

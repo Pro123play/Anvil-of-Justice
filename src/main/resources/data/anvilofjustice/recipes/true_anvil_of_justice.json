@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NEN",
+    "DRW",
+    "NBN"
+  ],
+  "key": {
+    "N": { "item": "minecraft:netherite_ingot" },
+    "E": { "item": "minecraft:ender_eye" },
+    "D": { "item": "minecraft:dragon_egg" },
+    "R": { "item": "anvilofjustice:anvil_of_justice_requiem" },
+    "W": { "item": "minecraft:nether_star" },
+    "B": { "item": "minecraft:diamond_block" }
+  },
+  "result": {
+    "item": "anvilofjustice:true_anvil_of_justice",
+    "count": 1
+  }
+}

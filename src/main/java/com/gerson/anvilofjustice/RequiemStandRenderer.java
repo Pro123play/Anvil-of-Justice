@@ -33,11 +33,18 @@ public class RequiemStandRenderer {
     private static ModelPart turtleHeadPart = null;
 
     private static int attackAnimTicks = 0;
+    private static int totalAnimDuration = 14;
     private static boolean isBarrageAnim = false;
+    private static boolean isSecondaryAnim = false;
+    private static boolean isShiftAnim = false;
 
-    public static void triggerAttack(boolean barrage) {
+    public static void triggerAttack(boolean barrage, boolean secondary, boolean shift) {
         isBarrageAnim = barrage;
-        attackAnimTicks = barrage ? Math.max(12, AnvilConfig.BARRAGE_ANVIL_COUNT.get() * 2 + 4) : 12;
+        isSecondaryAnim = secondary;
+        isShiftAnim = shift;
+        int baseSpeed = AnvilConfig.STAND_ANIM_DURATION_TICKS.get();
+        totalAnimDuration = barrage ? Math.max(12, AnvilConfig.BARRAGE_ANVIL_COUNT.get() * 2 + 4) : baseSpeed;
+        attackAnimTicks = totalAnimDuration;
     }
 
     @SubscribeEvent
@@ -46,10 +53,11 @@ public class RequiemStandRenderer {
             attackAnimTicks--;
             if (attackAnimTicks <= 0) {
                 isBarrageAnim = false;
+                isSecondaryAnim = false;
+                isShiftAnim = false;
             }
         }
     }
-
     private static ItemStack getEnchantedAnvil() {
         if (enchantedAnvilStack == null) {
             enchantedAnvilStack = new ItemStack(Items.ANVIL);
@@ -79,26 +87,18 @@ public class RequiemStandRenderer {
         ItemStack main = player.getMainHandItem();
         ItemStack off = player.getOffhandItem();
 
-        if (main.getItem() instanceof AnvilOfJusticeItem anvil && anvil.getTier() == AnvilOfJusticeItem.AnvilTier.REQUIEM) {
+        if (main.getItem() instanceof AnvilOfJusticeItem anvil && anvil.getEffectiveTier() == AnvilOfJusticeItem.AnvilTier.REQUIEM) {
             return true;
         }
-        if (off.getItem() instanceof AnvilOfJusticeItem anvil && anvil.getTier() == AnvilOfJusticeItem.AnvilTier.REQUIEM) {
+        if (off.getItem() instanceof AnvilOfJusticeItem anvil && anvil.getEffectiveTier() == AnvilOfJusticeItem.AnvilTier.REQUIEM) {
             return true;
         }
         return false;
     }
 
     private static void renderItemPart(ItemRenderer renderer, ItemStack stack, PoseStack poseStack, MultiBufferSource buffer, Player player) {
-        renderer.renderStatic(
-                stack,
-                ItemDisplayContext.FIXED,
-                LightTexture.FULL_BRIGHT,
-                OverlayTexture.NO_OVERLAY,
-                poseStack,
-                buffer,
-                player.level(),
-                player.getId()
-        );
+        renderer.renderStatic(stack, ItemDisplayContext.FIXED, LightTexture.FULL_BRIGHT,
+                OverlayTexture.NO_OVERLAY, poseStack, buffer, player.level(), player.getId());
     }
 
     private static void renderAnvilPart(ItemRenderer renderer, PoseStack poseStack, MultiBufferSource buffer, Player player) {
@@ -113,7 +113,6 @@ public class RequiemStandRenderer {
         poseStack.translate(0.0D, yOffset, zOffset);
         poseStack.mulPose(Axis.ZP.rotationDegrees(wave1 * 0.6F));
 
-        // 1. Основание хвоста
         poseStack.pushPose();
         poseStack.translate(0.0D, 0.10D, -0.06D);
         poseStack.mulPose(Axis.XP.rotationDegrees(35.0F + wave1 * 0.4F));
@@ -121,7 +120,6 @@ public class RequiemStandRenderer {
         renderItemPart(renderer, getEnchantedHairWool(), poseStack, buffer, player);
         poseStack.popPose();
 
-        // 2. Верхняя дуга
         poseStack.pushPose();
         poseStack.translate(0.0D, 0.18D, -0.26D);
         poseStack.mulPose(Axis.XP.rotationDegrees(10.0F + wave1 * 0.7F));
@@ -129,7 +127,6 @@ public class RequiemStandRenderer {
         renderItemPart(renderer, getEnchantedHairWool(), poseStack, buffer, player);
         poseStack.popPose();
 
-        // 3. Средний ниспадающий изгиб
         poseStack.pushPose();
         poseStack.translate(0.0D, -0.02D, -0.44D);
         poseStack.mulPose(Axis.XP.rotationDegrees(-28.0F + wave2));
@@ -137,7 +134,6 @@ public class RequiemStandRenderer {
         renderItemPart(renderer, getEnchantedHairWool(), poseStack, buffer, player);
         poseStack.popPose();
 
-        // 4. Нижний кончик хвоста
         poseStack.pushPose();
         poseStack.translate(0.0D, -0.28D, -0.42D);
         poseStack.mulPose(Axis.XP.rotationDegrees(-12.0F - wave1));
@@ -147,13 +143,11 @@ public class RequiemStandRenderer {
 
         poseStack.popPose();
     }
-
     @SubscribeEvent
     public static void onRenderPlayerPost(RenderPlayerEvent.Post event) {
         Player player = event.getEntity();
-        if (player.isSpectator() || player.isInvisible() || !isHoldingRequiem(player)) {
-            return;
-        }
+        if (player.isSpectator() || player.isInvisible() || !isHoldingRequiem(player)) return;
+        if (player == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson()) return;
 
         PoseStack poseStack = event.getPoseStack();
         MultiBufferSource buffer = event.getMultiBufferSource();
@@ -172,79 +166,99 @@ public class RequiemStandRenderer {
         boolean hasHelmet = AnvilConfig.STAND_TYPE.get() == AnvilConfig.StandType.WITH_HELMET;
 
         float combatFactor = 0.0F;
+        float animProgress = 0.0F;
         if (player == Minecraft.getInstance().player && attackAnimTicks > 0) {
             float effectiveTicks = Math.max(0.0F, attackAnimTicks - partialTick);
             combatFactor = Mth.clamp(effectiveTicks / 4.0F, 0.0F, 1.0F);
+            animProgress = 1.0F - Mth.clamp(effectiveTicks / (float) totalAnimDuration, 0.0F, 1.0F);
         }
+
+        boolean usingHammerInHands = combatFactor > 0.05F && !isShiftAnim;
 
         double standX = Mth.lerp(combatFactor, -0.62D, 0.0D);
         double standY = Mth.lerp(combatFactor, 1.45D, 1.32D) + bobbingY;
         double standZ = Mth.lerp(combatFactor, -0.82D, 1.05D);
         float forwardLean = Mth.lerp(combatFactor, 10.0F, 18.0F);
+        float torsoTwistY = 0.0F;
 
         float leftArmPitch = -22.0F + idleArmSwing;
         float rightArmPitch = -22.0F - idleArmSwing;
+        float leftArmYaw = 0.0F;
+        float rightArmYaw = 0.0F;
         double leftShoulderZ = 0.10D;
         double rightShoulderZ = 0.10D;
 
         if (combatFactor > 0.01F) {
-            if (isBarrageAnim) {
-                float punchWave = Mth.sin(time * 1.9F);
-                float leftPunch = Math.max(0.0F, punchWave);
-                float rightPunch = Math.max(0.0F, -punchWave);
-
-                leftArmPitch = Mth.lerp(combatFactor, leftArmPitch, -88.0F - leftPunch * 8.0F);
-                rightArmPitch = Mth.lerp(combatFactor, rightArmPitch, -88.0F - rightPunch * 8.0F);
-                leftShoulderZ = 0.12D + combatFactor * (leftPunch * 0.14D);
-                rightShoulderZ = 0.12D + combatFactor * (rightPunch * 0.14D);
+            if (isShiftAnim) {
+                if (isBarrageAnim) {
+                    float punchWave = Mth.sin(time * 1.9F);
+                    leftArmPitch = Mth.lerp(combatFactor, leftArmPitch, -88.0F - Math.max(0.0F, punchWave) * 8.0F);
+                    rightArmPitch = Mth.lerp(combatFactor, rightArmPitch, -88.0F - Math.max(0.0F, -punchWave) * 8.0F);
+                    leftShoulderZ = 0.12D + combatFactor * (Math.max(0.0F, punchWave) * 0.14D);
+                    rightShoulderZ = 0.12D + combatFactor * (Math.max(0.0F, -punchWave) * 0.14D);
+                } else {
+                    leftArmPitch = Mth.lerp(combatFactor, leftArmPitch, -85.0F);
+                    rightArmPitch = Mth.lerp(combatFactor, rightArmPitch, -85.0F);
+                    leftShoulderZ = 0.22D;
+                    rightShoulderZ = 0.22D;
+                }
+            } else if (!isSecondaryAnim) {
+                float overheadSwing = Mth.lerp(animProgress, -155.0F, -20.0F);
+                leftArmPitch = Mth.lerp(combatFactor, leftArmPitch, overheadSwing);
+                rightArmPitch = Mth.lerp(combatFactor, rightArmPitch, overheadSwing);
+                leftArmYaw = -16.0F * combatFactor;
+                rightArmYaw = 16.0F * combatFactor;
+                leftShoulderZ = 0.18D;
+                rightShoulderZ = 0.18D;
             } else {
+                float sweepAngle = Mth.lerp(animProgress, -70.0F, 70.0F);
+                torsoTwistY = sweepAngle * 0.7F * combatFactor;
                 leftArmPitch = Mth.lerp(combatFactor, leftArmPitch, -85.0F);
                 rightArmPitch = Mth.lerp(combatFactor, rightArmPitch, -85.0F);
-                leftShoulderZ = 0.12D + combatFactor * 0.10D;
-                rightShoulderZ = 0.12D + combatFactor * 0.10D;
+                leftArmYaw = (-25.0F + sweepAngle * 0.45F) * combatFactor;
+                rightArmYaw = (25.0F + sweepAngle * 0.45F) * combatFactor;
+                leftShoulderZ = 0.20D;
+                rightShoulderZ = 0.20D;
             }
         }
 
         poseStack.pushPose();
-
         poseStack.mulPose(Axis.YP.rotationDegrees(-bodyYaw));
         poseStack.translate(standX, standY, standZ);
+        poseStack.mulPose(Axis.YP.rotationDegrees(torsoTwistY));
         poseStack.mulPose(Axis.XP.rotationDegrees(forwardLean));
         poseStack.mulPose(Axis.ZP.rotationDegrees(bodySway * (1.0F - combatFactor * 0.6F)));
 
-        // 1. ТОРС
         poseStack.pushPose();
         poseStack.scale(1.45F, 1.30F, 1.15F);
         renderAnvilPart(itemRenderer, poseStack, buffer, player);
         poseStack.popPose();
 
-        // 2. ГОЛОВА + ХВОСТ ВОЛОС
+        if (!usingHammerInHands) {
+            poseStack.pushPose();
+            poseStack.translate(-0.12D, -0.25D, -0.34D);
+            poseStack.mulPose(Axis.ZP.rotationDegrees(-35.0F));
+            poseStack.mulPose(Axis.YP.rotationDegrees(-90.0F));
+            poseStack.scale(1.10F, 1.10F, 1.10F);
+            HammerModelRenderer.render3DHammer(itemRenderer, poseStack, buffer, player);
+            poseStack.popPose();
+        }
         poseStack.pushPose();
         if (!hasHelmet) {
-            // Без шлема (черепаха) — хвост посажен прямо на затылок (y = 0.03D, z = -0.10D)
             poseStack.translate(0.0D, 0.63D, 0.02D);
-
             renderPonytailAttachedToHead(itemRenderer, poseStack, buffer, player, time, 0.03D, -0.10D);
-
             poseStack.mulPose(Axis.YP.rotationDegrees(180.0F));
             poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
-
-            float turtleHeadScale = 1.15F;
-            poseStack.scale(turtleHeadScale, turtleHeadScale, turtleHeadScale);
+            poseStack.scale(1.15F, 1.15F, 1.15F);
             poseStack.translate(0.0D, 0.0D, -0.02D);
             ModelPart head = getTurtleHeadPart();
             head.xRot = 0.0F;
             head.yRot = 0.0F;
             head.zRot = 0.0F;
-            VertexConsumer vertexConsumer = ItemRenderer.getFoilBufferDirect(
-                    buffer,
-                    RenderType.entityCutoutNoCull(TURTLE_TEXTURE),
-                    false,
-                    true
-            );
+            VertexConsumer vertexConsumer = ItemRenderer.getFoilBufferDirect(buffer,
+                    RenderType.entityCutoutNoCull(TURTLE_TEXTURE), false, true);
             head.render(poseStack, vertexConsumer, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY);
         } else {
-// В шлеме (наковальня) — хвост выше (y = 0.24D, z = -0.14D) и крутится вместе со шлемом
             poseStack.translate(0.0D, 0.62D, 0.03D);
             poseStack.mulPose(Axis.YP.rotationDegrees(-headYaw));
             poseStack.mulPose(Axis.XP.rotationDegrees(headPitch * 0.7F));
@@ -254,23 +268,34 @@ public class RequiemStandRenderer {
             renderAnvilPart(itemRenderer, poseStack, buffer, player);
         }
         poseStack.popPose();
-// 3. ЛЕВАЯ РУКА
+
         poseStack.pushPose();
         poseStack.translate(0.52D, 0.08D, leftShoulderZ);
+        poseStack.mulPose(Axis.YP.rotationDegrees(leftArmYaw));
         poseStack.mulPose(Axis.ZP.rotationDegrees((-12.0F - idleArmSwing) * (1.0F - combatFactor)));
         poseStack.mulPose(Axis.XP.rotationDegrees(leftArmPitch));
         poseStack.scale(0.64F, 1.24F, 0.88F);
         renderAnvilPart(itemRenderer, poseStack, buffer, player);
         poseStack.popPose();
-// 4. ПРАВАЯ РУКА
+
         poseStack.pushPose();
         poseStack.translate(-0.52D, 0.08D, rightShoulderZ);
+        poseStack.mulPose(Axis.YP.rotationDegrees(rightArmYaw));
         poseStack.mulPose(Axis.ZP.rotationDegrees((12.0F + idleArmSwing) * (1.0F - combatFactor)));
         poseStack.mulPose(Axis.XP.rotationDegrees(rightArmPitch));
+        if (usingHammerInHands) {
+            poseStack.pushPose();
+            poseStack.translate(0.45D, -0.45D, 0.15D);
+            poseStack.mulPose(Axis.XP.rotationDegrees(95.0F));
+            if (isSecondaryAnim) poseStack.mulPose(Axis.ZP.rotationDegrees(90.0F));
+            poseStack.scale(1.20F, 1.20F, 1.20F);
+            HammerModelRenderer.render3DHammer(itemRenderer, poseStack, buffer, player);
+            poseStack.popPose();
+        }
         poseStack.scale(0.64F, 1.24F, 0.88F);
         renderAnvilPart(itemRenderer, poseStack, buffer, player);
         poseStack.popPose();
-// 5. ЛЕВАЯ НОГА
+
         poseStack.pushPose();
         poseStack.translate(0.20D, -0.58D, -0.03D);
         poseStack.mulPose(Axis.ZP.rotationDegrees(-5.0F));
@@ -278,7 +303,7 @@ public class RequiemStandRenderer {
         poseStack.scale(0.48F, 1.22F, 0.56F);
         renderAnvilPart(itemRenderer, poseStack, buffer, player);
         poseStack.popPose();
-// 6. ПРАВАЯ НОГА
+
         poseStack.pushPose();
         poseStack.translate(-0.20D, -0.55D, 0.06D);
         poseStack.mulPose(Axis.ZP.rotationDegrees(7.0F));
@@ -286,6 +311,10 @@ public class RequiemStandRenderer {
         poseStack.scale(0.48F, 1.18F, 0.56F);
         renderAnvilPart(itemRenderer, poseStack, buffer, player);
         poseStack.popPose();
+
         poseStack.popPose();
     }
 }
+
+
+

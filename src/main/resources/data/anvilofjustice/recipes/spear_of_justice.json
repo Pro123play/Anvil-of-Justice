@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "minecraft:trident" },
+    { "item": "minecraft:enchanted_golden_apple" }
+  ],
+  "result": {
+    "item": "anvilofjustice:spear_of_justice",
+    "count": 1
+  }
+}

@@ -38,6 +38,8 @@ public class ObtainTracker {
         checkAndClearFlag(player, persisted, "obtain_requiem", "anvilofjustice_obtained_requiem");
         checkAndClearFlag(player, persisted, "obtain_undying", "anvilofjustice_obtained_undying");
         checkAndClearFlag(player, persisted, "obtain_true", "anvilofjustice_obtained_true");
+        checkAndClearFlag(player, persisted, "obtain_hammer", "anvilofjustice_obtained_hammer");
+        checkAndClearFlag(player, persisted, "obtain_spear", "anvilofjustice_obtained_spear");
 
         persistentData.put(Player.PERSISTED_NBT_TAG, persisted);
     }
@@ -75,8 +77,13 @@ public class ObtainTracker {
                 case REQUIEM -> new ResourceLocation(AnvilOfJusticeMod.MODID, "obtain_requiem");
                 case UNDYING -> new ResourceLocation(AnvilOfJusticeMod.MODID, "obtain_undying");
                 case TRUE -> new ResourceLocation(AnvilOfJusticeMod.MODID, "obtain_true");
+                case HAMMER -> new ResourceLocation(AnvilOfJusticeMod.MODID, "obtain_hammer");
+                case SPEAR -> new ResourceLocation(AnvilOfJusticeMod.MODID, "obtain_spear");
+                default -> null;
             };
-            grantAdvancement(player, advId);
+            if (advId != null) {
+                grantAdvancement(player, advId);
+            }
         }
     }
 

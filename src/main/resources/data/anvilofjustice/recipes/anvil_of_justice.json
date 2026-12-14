@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GDG",
+    "DAD",
+    "GDG"
+  ],
+  "key": {
+    "G": { "item": "minecraft:gold_block" },
+    "D": { "item": "minecraft:diamond_block" },
+    "A": { "item": "minecraft:anvil" }
+  },
+  "result": {
+    "item": "anvilofjustice:anvil_of_justice",
+    "count": 1
+  }
+}

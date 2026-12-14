@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AJA",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:anvil"
+    },
+    "J": {
+      "item": "anvilofjustice:anvil_of_justice"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "anvilofjustice:hammer_of_justice",
+    "count": 1
+  }
+}

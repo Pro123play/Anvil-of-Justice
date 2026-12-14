@@ -1,0 +1,23 @@
+{
+  "parent": "anvilofjustice:da_trial_spear",
+  "display": {
+    "icon": {
+      "item": "anvilofjustice:spear_of_justice"
+    },
+    "title": {
+      "translate": "advancements.anvilofjustice.knowledge_spear.title"
+    },
+    "description": {
+      "translate": "advancements.anvilofjustice.knowledge_spear.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "broke_trial_spear": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

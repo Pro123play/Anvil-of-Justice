@@ -27,7 +27,14 @@ public class ObtainOverlayHandler {
             case REQUIEM -> Component.translatable("message.anvilofjustice.obtain_requiem").withStyle(ChatFormatting.GOLD);
             case UNDYING -> Component.translatable("message.anvilofjustice.obtain_undying").withStyle(ChatFormatting.RED);
             case TRUE -> Component.translatable("message.anvilofjustice.obtain_true").withStyle(ChatFormatting.AQUA);
+            case HAMMER -> Component.translatable("message.anvilofjustice.obtain_hammer").withStyle(ChatFormatting.LIGHT_PURPLE);
+            case SPEAR -> Component.translatable("message.anvilofjustice.obtain_spear").withStyle(ChatFormatting.AQUA);
+            default -> null;
         };
+        if (activeMessage == null) {
+            remainingTicks = 0;
+            return;
+        }
         totalTicks = Math.max(60, AnvilConfig.OBTAIN_MESSAGE_SECONDS.get() * 20);
         remainingTicks = totalTicks;
     }

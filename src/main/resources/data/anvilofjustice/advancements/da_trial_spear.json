@@ -1,0 +1,23 @@
+{
+  "parent": "anvilofjustice:root",
+  "display": {
+    "icon": {
+      "item": "anvilofjustice:trial_spear_of_justice"
+    },
+    "title": {
+      "translate": "advancements.anvilofjustice.da_trial_spear.title"
+    },
+    "description": {
+      "translate": "advancements.anvilofjustice.da_trial_spear.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlocked_via_password": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

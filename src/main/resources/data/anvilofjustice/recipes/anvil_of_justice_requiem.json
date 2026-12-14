@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ESE",
+    "DND",
+    "EPE"
+  ],
+  "key": {
+    "E": { "item": "minecraft:emerald_block" },
+    "S": { "item": "minecraft:scute" },
+    "D": { "item": "minecraft:diamond_block" },
+    "N": { "item": "anvilofjustice:anvil_of_justice" },
+    "P": { "item": "minecraft:ender_eye" }
+  },
+  "result": {
+    "item": "anvilofjustice:anvil_of_justice_requiem",
+    "count": 1
+  }
+}

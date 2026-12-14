@@ -35,10 +35,10 @@ public class JusticeAbilitiesHandler {
     private static final Map<UUID, Integer> PARRY_WINDOW_TICKS = new HashMap<>();
     private static final Map<UUID, Integer> STAND_BARRAGE_TICKS = new HashMap<>();
     private static final Map<UUID, Boolean> STAND_BARRAGE_AUTOTARGET = new HashMap<>();
+    private static final Map<UUID, Boolean> STAND_BARRAGE_SPEARS = new HashMap<>();
     private static final Map<UUID, Long> UNDYING_WILL_COOLDOWN = new HashMap<>();
     private static final Map<UUID, Long> ORBIT_RETALIATE_COOLDOWN = new HashMap<>();
 
-    // Normal Shift + ПКМ: Ударная волна старого воина
     public static void activateOldWarriorShockwave(ServerPlayer player, Vec3 fallbackPos) {
         ServerLevel level = player.serverLevel();
         AABB box = player.getBoundingBox().inflate(5.0D);
@@ -53,7 +53,7 @@ public class JusticeAbilitiesHandler {
         }
 
         level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0F, 0.8F);
-        level.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 0.5, player.getZ(), 25, 2.0, 0.2, 2.0, 0.1);
+        JusticeParticles.spawn(level, ParticleTypes.CLOUD, player.getX(), player.getY() + 0.5, player.getZ(), 25, 2.0, 0.2, 2.0, 0.1);
         player.displayClientMessage(Component.translatable("message.anvilofjustice.warrior_shockwave").withStyle(ChatFormatting.GREEN), true);
 
         Vec3 dropPos = fallbackPos;
@@ -66,7 +66,6 @@ public class JusticeAbilitiesHandler {
         level.addFreshEntity(anvil);
     }
 
-    // Normal Shift + ЛКМ: Тяжёлый выстрел (2x урон)
     public static void activateHeavyShot(ServerPlayer player, LivingEntity lockedTarget) {
         ServerLevel level = player.serverLevel();
         Vec3 eyePos = player.getEyePosition();
@@ -84,17 +83,16 @@ public class JusticeAbilitiesHandler {
         player.displayClientMessage(Component.translatable("message.anvilofjustice.heavy_shot").withStyle(ChatFormatting.GREEN), true);
     }
 
-    // Requiem Shift + ПКМ: Ярость Стенда (с поддержкой авто-таргета!)
-    public static void activateStandBarrage(ServerPlayer player, boolean autoTarget) {
+    public static void activateStandBarrage(ServerPlayer player, boolean autoTarget, boolean useSpears) {
         int count = AnvilConfig.BARRAGE_ANVIL_COUNT.get();
         STAND_BARRAGE_TICKS.put(player.getUUID(), count * 2);
         STAND_BARRAGE_AUTOTARGET.put(player.getUUID(), autoTarget);
+        STAND_BARRAGE_SPEARS.put(player.getUUID(), useSpears);
         player.level().playSound(null, player.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.0F, 1.6F);
         player.displayClientMessage(Component.translatable("message.anvilofjustice.stand_barrage").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);
     }
 
-    // Requiem Shift + ЛКМ: THE WARUDO! (Остановка времени вокруг игрока)
-    public static void activateRequiemTimeStop(ServerPlayer player, Vec3 center, boolean forceAutoTarget) {
+    public static void activateRequiemTimeStop(ServerPlayer player, Vec3 center, boolean forceAutoTarget, boolean useSpears) {
         ServerLevel level = player.serverLevel();
         int freezeTicks = AnvilConfig.TIME_STOP_TICKS.get();
         double radius = AnvilConfig.TIME_STOP_RADIUS.get();
@@ -112,7 +110,7 @@ public class JusticeAbilitiesHandler {
             target.setDeltaMovement(Vec3.ZERO);
             target.hurtMarked = true;
 
-            level.sendParticles(ParticleTypes.END_ROD, target.getX(), target.getY() + target.getBbHeight() + 0.3D, target.getZ(), 3, 0.2, 0.1, 0.2, 0.0);
+            JusticeParticles.spawn(level, ParticleTypes.END_ROD, target.getX(), target.getY() + target.getBbHeight() + 0.3D, target.getZ(), 3, 0.2, 0.1, 0.2, 0.0);
         }
 
         int ringPoints = Math.max(24, (int) (radius * 5));
@@ -120,7 +118,7 @@ public class JusticeAbilitiesHandler {
             double angle = (2.0 * Math.PI * i) / ringPoints;
             double px = player.getX() + Math.cos(angle) * radius;
             double pz = player.getZ() + Math.sin(angle) * radius;
-            level.sendParticles(ParticleTypes.END_ROD, px, player.getY() + 0.25D, pz, 1, 0.0, 0.05, 0.0, 0.0);
+            JusticeParticles.spawn(level, ParticleTypes.END_ROD, px, player.getY() + 0.25D, pz, 1, 0.0, 0.05, 0.0, 0.0);
         }
 
         double height = AnvilConfig.SPAWN_HEIGHT.get();
@@ -134,16 +132,22 @@ public class JusticeAbilitiesHandler {
             double oz = (targetMob != null) ? targetMob.getZ() : player.getZ() + Math.sin(angle) * (radius * 0.5);
             double oy = (targetMob != null) ? targetMob.getY() : player.getY();
 
-            JusticeAnvilEntity anvil = new JusticeAnvilEntity(level, ox, oy + height, oz, player, AnvilOfJusticeItem.AnvilTier.REQUIEM);
-            anvil.setDamageMultiplier(1.3F);
-            level.addFreshEntity(anvil);
+            if (useSpears) {
+                JusticeSpearEntity spear = new JusticeSpearEntity(level, player, new Vec3(ox, oy + height, oz));
+                spear.setDamageMultiplier(1.3F);
+                spear.launch(new Vec3(0, -1.8, 0));
+                level.addFreshEntity(spear);
+            } else {
+                JusticeAnvilEntity anvil = new JusticeAnvilEntity(level, ox, oy + height, oz, player, AnvilOfJusticeItem.AnvilTier.REQUIEM);
+                anvil.setDamageMultiplier(1.3F);
+                level.addFreshEntity(anvil);
+            }
         }
 
         level.playSound(null, player.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, 0.5F, 1.8F);
         player.displayClientMessage(Component.translatable("message.anvilofjustice.requiem_timestop").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);
     }
 
-    // True Shift + ПКМ: Купол Зелёной Души
     public static void activateGreenSoulDome(ServerPlayer player) {
         int durationTicks = AnvilConfig.GREEN_SOUL_DOME_SECONDS.get() * 20;
         GREEN_SOUL_DOME_TICKS.put(player.getUUID(), durationTicks);
@@ -151,7 +155,6 @@ public class JusticeAbilitiesHandler {
         player.displayClientMessage(Component.translatable("message.anvilofjustice.green_soul_dome").withStyle(ChatFormatting.GREEN), true);
     }
 
-    // True Shift + ЛКМ: Кольцо Правосудия
     public static void activateHammerBarrageRing(ServerPlayer player, Vec3 targetCenter) {
         ServerLevel level = player.serverLevel();
         int count = AnvilConfig.RING_ANVIL_COUNT.get();
@@ -174,16 +177,15 @@ public class JusticeAbilitiesHandler {
         }
 
         level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0F, 1.8F);
-        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, targetCenter.x, targetCenter.y + 0.5, targetCenter.z, 35, 1.2, 0.5, 1.2, 0.08);
+        level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.0F, 1.8F);
+        JusticeParticles.spawn(level, ParticleTypes.SOUL_FIRE_FLAME, targetCenter.x, targetCenter.y + 0.5, targetCenter.z, 35, 1.2, 0.5, 1.2, 0.08);
     }
 
-    // Undying Shift + ПКМ: Парирование
     public static void activateParry(ServerPlayer player) {
         PARRY_WINDOW_TICKS.put(player.getUUID(), 16);
         player.level().playSound(null, player.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.0F, 1.6F);
         player.displayClientMessage(Component.translatable("message.anvilofjustice.parry_ready").withStyle(ChatFormatting.YELLOW), true);
     }
-
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide) return;
@@ -196,10 +198,12 @@ public class JusticeAbilitiesHandler {
             if (left <= 0) {
                 STAND_BARRAGE_TICKS.remove(id);
                 STAND_BARRAGE_AUTOTARGET.remove(id);
+                STAND_BARRAGE_SPEARS.remove(id);
             } else {
                 STAND_BARRAGE_TICKS.put(id, left);
                 if (left % 2 == 0) {
                     boolean autoTarget = STAND_BARRAGE_AUTOTARGET.getOrDefault(id, false);
+                    boolean useSpears = STAND_BARRAGE_SPEARS.getOrDefault(id, false);
                     Vec3 eyePos = player.getEyePosition();
                     Vec3 look = player.getLookAngle();
                     Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
@@ -213,9 +217,16 @@ public class JusticeAbilitiesHandler {
                     Vec3 shotDir = (target != null)
                             ? new Vec3(target.getX(), target.getEyeY() - 0.25D, target.getZ()).subtract(spawnPos).normalize()
                             : look;
-                    JusticeAnvilEntity anvil = new JusticeAnvilEntity(player.level(), spawnPos.x, spawnPos.y, spawnPos.z, player, AnvilOfJusticeItem.AnvilTier.REQUIEM);
-                    anvil.launchStraight(shotDir.scale(AnvilConfig.THROW_SPEED.get() * 1.2D));
-                    player.level().addFreshEntity(anvil);
+
+                    if (useSpears) {
+                        JusticeSpearEntity spear = new JusticeSpearEntity(player.level(), player, spawnPos);
+                        spear.launch(shotDir.scale(AnvilConfig.THROW_SPEED.get() * 1.2D));
+                        player.level().addFreshEntity(spear);
+                    } else {
+                        JusticeAnvilEntity anvil = new JusticeAnvilEntity(player.level(), spawnPos.x, spawnPos.y, spawnPos.z, player, AnvilOfJusticeItem.AnvilTier.REQUIEM);
+                        anvil.launchStraight(shotDir.scale(AnvilConfig.THROW_SPEED.get() * 1.2D));
+                        player.level().addFreshEntity(anvil);
+                    }
                     player.level().playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 0.7F, 1.5F);
                 }
             }
@@ -251,7 +262,7 @@ public class JusticeAbilitiesHandler {
                 double px = player.getX() + radius * Math.sin(phi) * Math.cos(theta);
                 double py = player.getY() + 1.0 + radius * Math.cos(phi);
                 double pz = player.getZ() + radius * Math.sin(phi) * Math.sin(theta);
-                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, px, py, pz, 1, 0, 0, 0, 0);
+                JusticeParticles.spawn(level, ParticleTypes.HAPPY_VILLAGER, px, py, pz, 1, 0, 0, 0, 0);
             }
         }
         AABB domeBox = player.getBoundingBox().inflate(radius);
@@ -271,79 +282,86 @@ public class JusticeAbilitiesHandler {
     }
 
     @SubscribeEvent
-public static void onLivingAttack(LivingAttackEvent event) {
-    if (event.getEntity().level().isClientSide) return;
-    if (!(event.getEntity() instanceof ServerPlayer player)) return;
-    UUID id = player.getUUID();
-    Entity attacker = event.getSource().getEntity();
-    if (PARRY_WINDOW_TICKS.containsKey(id)) {
-        event.setCanceled(true);
-        PARRY_WINDOW_TICKS.remove(id);
-        player.invulnerableTime = 20;
-        player.level().playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.2F, 1.7F);
-        player.displayClientMessage(Component.translatable("message.anvilofjustice.parry_success").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);
-        if (attacker instanceof LivingEntity target && AnvilOfJusticeItem.isValidTarget(target, player)) {
-            Vec3 eyePos = player.getEyePosition();
-            Vec3 dir = target.getBoundingBox().getCenter().subtract(eyePos).normalize();
-            JusticeAnvilEntity counterAnvil = new JusticeAnvilEntity(player.level(), eyePos.x + dir.x, eyePos.y, eyePos.z + dir.z, player, AnvilOfJusticeItem.AnvilTier.UNDYING);
-            counterAnvil.setDamageMultiplier(AnvilConfig.PARRY_DAMAGE_MULTIPLIER.get().floatValue());
-            counterAnvil.launchStraight(dir.scale(AnvilConfig.THROW_SPEED.get() * 1.4D));
-            player.level().addFreshEntity(counterAnvil);
+    public static void onLivingAttack(LivingAttackEvent event) {
+        if (event.getEntity().level().isClientSide) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        UUID id = player.getUUID();
+        Entity attacker = event.getSource().getEntity();
+
+        if (PARRY_WINDOW_TICKS.containsKey(id)) {
+            event.setCanceled(true);
+            PARRY_WINDOW_TICKS.remove(id);
+            player.invulnerableTime = 20;
+            player.level().playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.2F, 1.7F);
+            player.displayClientMessage(Component.translatable("message.anvilofjustice.parry_success").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), true);
+            if (attacker instanceof LivingEntity target && AnvilOfJusticeItem.isValidTarget(target, player)) {
+                Vec3 eyePos = player.getEyePosition();
+                Vec3 dir = target.getBoundingBox().getCenter().subtract(eyePos).normalize();
+                JusticeAnvilEntity counterAnvil = new JusticeAnvilEntity(player.level(), eyePos.x + dir.x, eyePos.y, eyePos.z + dir.z, player, AnvilOfJusticeItem.AnvilTier.UNDYING);
+                counterAnvil.setDamageMultiplier(AnvilConfig.PARRY_DAMAGE_MULTIPLIER.get().floatValue());
+                counterAnvil.launchStraight(dir.scale(AnvilConfig.THROW_SPEED.get() * 1.4D));
+                player.level().addFreshEntity(counterAnvil);
+            }
+            return;
         }
-        return;
+
+        boolean holdingUndying = isHoldingTier(player, AnvilOfJusticeItem.AnvilTier.UNDYING);
+        if (holdingUndying && attacker instanceof LivingEntity target && AnvilOfJusticeItem.isValidTarget(target, player)) {
+            long now = player.level().getGameTime();
+            long lastShot = ORBIT_RETALIATE_COOLDOWN.getOrDefault(id, 0L);
+            if (now - lastShot >= 30) {
+                ORBIT_RETALIATE_COOLDOWN.put(id, now);
+                Vec3 start = player.position().add(0, 1.5, 0);
+                Vec3 dir = target.getBoundingBox().getCenter().subtract(start).normalize();
+                JusticeAnvilEntity orbitAnvil = new JusticeAnvilEntity(player.level(), start.x, start.y, start.z, player, AnvilOfJusticeItem.AnvilTier.UNDYING);
+                orbitAnvil.launchStraight(dir.scale(AnvilConfig.THROW_SPEED.get()));
+                player.level().addFreshEntity(orbitAnvil);
+                player.level().playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 0.8F, 1.4F);
+            }
+        }
     }
-    boolean holdingUndying = isHoldingTier(player, AnvilOfJusticeItem.AnvilTier.UNDYING);
-    if (holdingUndying && attacker instanceof LivingEntity target && AnvilOfJusticeItem.isValidTarget(target, player)) {
+
+    @SubscribeEvent
+    public static void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity().level().isClientSide) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (!hasTierInInventory(player, AnvilOfJusticeItem.AnvilTier.TRUE)) return;
+
+        UUID id = player.getUUID();
         long now = player.level().getGameTime();
-        long lastShot = ORBIT_RETALIATE_COOLDOWN.getOrDefault(id, 0L);
-        if (now - lastShot >= 30) {
-            ORBIT_RETALIATE_COOLDOWN.put(id, now);
-            Vec3 start = player.position().add(0, 1.5, 0);
-            Vec3 dir = target.getBoundingBox().getCenter().subtract(start).normalize();
-            JusticeAnvilEntity orbitAnvil = new JusticeAnvilEntity(player.level(), start.x, start.y, start.z, player, AnvilOfJusticeItem.AnvilTier.UNDYING);
-            orbitAnvil.launchStraight(dir.scale(AnvilConfig.THROW_SPEED.get()));
-            player.level().addFreshEntity(orbitAnvil);
-            player.level().playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 0.8F, 1.4F);
+        long lastTrigger = UNDYING_WILL_COOLDOWN.getOrDefault(id, -100000L);
+        long cooldownTicks = AnvilConfig.UNDYING_WILL_COOLDOWN_SECONDS.get() * 20L;
+
+        if (now - lastTrigger >= cooldownTicks) {
+            UNDYING_WILL_COOLDOWN.put(id, now);
+            event.setCanceled(true);
+            player.setHealth(8.0F);
+            player.removeAllEffects();
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1));
+            ServerLevel level = player.serverLevel();
+            level.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.2F, 0.6F);
+            JusticeParticles.spawn(level, ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0, player.getZ(), 50, 0.5, 0.8, 0.5, 0.2);
+            player.displayClientMessage(Component.translatable("message.anvilofjustice.undying_will").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), true);
+            Entity killer = event.getSource().getEntity();
+            if (killer instanceof LivingEntity target && AnvilOfJusticeItem.isValidTarget(target, player)) {
+                JusticeAnvilEntity wrathAnvil = new JusticeAnvilEntity(level, target.getX(), target.getY() + 10.0, target.getZ(), player, AnvilOfJusticeItem.AnvilTier.TRUE);
+                wrathAnvil.setDamageMultiplier(3.0F);
+                level.addFreshEntity(wrathAnvil);
+            }
         }
     }
-}
-@SubscribeEvent
-public static void onLivingDeath(LivingDeathEvent event) {
-    if (event.getEntity().level().isClientSide) return;
-    if (!(event.getEntity() instanceof ServerPlayer player)) return;
-    if (!hasTierInInventory(player, AnvilOfJusticeItem.AnvilTier.TRUE)) return;
-    UUID id = player.getUUID();
-    long now = player.level().getGameTime();
-    long lastTrigger = UNDYING_WILL_COOLDOWN.getOrDefault(id, -100000L);
-    long cooldownTicks = AnvilConfig.UNDYING_WILL_COOLDOWN_SECONDS.get() * 20L;
-    if (now - lastTrigger >= cooldownTicks) {
-        UNDYING_WILL_COOLDOWN.put(id, now);
-        event.setCanceled(true);
-        player.setHealth(8.0F);
-        player.removeAllEffects();
-        player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1));
-        player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 200, 1));
-        ServerLevel level = player.serverLevel();
-        level.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
-        level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 1.2F, 0.6F);
-        level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, player.getX(), player.getY() + 1.0, player.getZ(), 50, 0.5, 0.8, 0.5, 0.2);
-        player.displayClientMessage(Component.translatable("message.anvilofjustice.undying_will").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), true);
-        Entity killer = event.getSource().getEntity();
-        if (killer instanceof LivingEntity target && AnvilOfJusticeItem.isValidTarget(target, player)) {
-            JusticeAnvilEntity wrathAnvil = new JusticeAnvilEntity(level, target.getX(), target.getY() + 10.0, target.getZ(), player, AnvilOfJusticeItem.AnvilTier.TRUE);
-            wrathAnvil.setDamageMultiplier(3.0F);
-            level.addFreshEntity(wrathAnvil);
+
+    private static boolean isHoldingTier(Player player, AnvilOfJusticeItem.AnvilTier tier) {
+        return (player.getMainHandItem().getItem() instanceof AnvilOfJusticeItem a1 && a1.getEffectiveTier() == tier)
+                || (player.getOffhandItem().getItem() instanceof AnvilOfJusticeItem a2 && a2.getEffectiveTier() == tier);
+    }
+
+    private static boolean hasTierInInventory(Player player, AnvilOfJusticeItem.AnvilTier tier) {
+        for (ItemStack stack : player.getInventory().items) {
+            if (stack.getItem() instanceof AnvilOfJusticeItem a && a.getEffectiveTier() == tier) return true;
         }
+        return isHoldingTier(player, tier);
     }
-}
-private static boolean isHoldingTier(Player player, AnvilOfJusticeItem.AnvilTier tier) {
-    return (player.getMainHandItem().getItem() instanceof AnvilOfJusticeItem a1 && a1.getTier() == tier)
-            || (player.getOffhandItem().getItem() instanceof AnvilOfJusticeItem a2 && a2.getTier() == tier);
-}
-private static boolean hasTierInInventory(Player player, AnvilOfJusticeItem.AnvilTier tier) {
-    for (ItemStack stack : player.getInventory().items) {
-        if (stack.getItem() instanceof AnvilOfJusticeItem a && a.getTier() == tier) return true;
-    }
-    return isHoldingTier(player, tier);
-}
 }

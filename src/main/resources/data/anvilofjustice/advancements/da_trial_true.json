@@ -1,0 +1,23 @@
+{
+  "parent": "anvilofjustice:root",
+  "display": {
+    "icon": {
+      "item": "anvilofjustice:trial_true_anvil_of_justice"
+    },
+    "title": {
+      "translate": "advancements.anvilofjustice.da_trial_true.title"
+    },
+    "description": {
+      "translate": "advancements.anvilofjustice.da_trial_true.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "unlocked_via_password": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

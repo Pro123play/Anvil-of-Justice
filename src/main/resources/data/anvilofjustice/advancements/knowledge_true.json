@@ -1,0 +1,23 @@
+{
+  "parent": "anvilofjustice:da_trial_true",
+  "display": {
+    "icon": {
+      "item": "anvilofjustice:true_anvil_of_justice"
+    },
+    "title": {
+      "translate": "advancements.anvilofjustice.knowledge_true.title"
+    },
+    "description": {
+      "translate": "advancements.anvilofjustice.knowledge_true.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "broke_trial_true": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

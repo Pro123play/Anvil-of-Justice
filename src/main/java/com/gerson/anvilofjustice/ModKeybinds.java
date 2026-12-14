@@ -5,6 +5,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
@@ -43,7 +44,6 @@ public class ModKeybinds {
             GLFW.GLFW_KEY_R,
             "key.categories.anvilofjustice"
     );
-
     @Mod.EventBusSubscriber(modid = AnvilOfJusticeMod.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
     public static class RegistryEvents {
         @SubscribeEvent
@@ -67,8 +67,8 @@ public class ModKeybinds {
     private static boolean isHoldingRequiem(Player player) {
         ItemStack main = player.getMainHandItem();
         ItemStack off = player.getOffhandItem();
-        return (main.getItem() instanceof AnvilOfJusticeItem a1 && a1.getTier() == AnvilOfJusticeItem.AnvilTier.REQUIEM)
-                || (off.getItem() instanceof AnvilOfJusticeItem a2 && a2.getTier() == AnvilOfJusticeItem.AnvilTier.REQUIEM);
+        return (main.getItem() instanceof AnvilOfJusticeItem a1 && a1.getEffectiveTier() == AnvilOfJusticeItem.AnvilTier.REQUIEM)
+                || (off.getItem() instanceof AnvilOfJusticeItem a2 && a2.getEffectiveTier() == AnvilOfJusticeItem.AnvilTier.REQUIEM);
     }
 
     private static void handleInput() {
@@ -86,22 +86,23 @@ public class ModKeybinds {
 
         boolean holdingItem = player.getMainHandItem().getItem() instanceof AnvilOfJusticeItem
                 || player.getOffhandItem().getItem() instanceof AnvilOfJusticeItem;
-
         if (!holdingItem) return;
 
         boolean shiftHeld = mc.options.keyShift.isDown() || player.isShiftKeyDown();
         boolean holdingRequiem = isHoldingRequiem(player);
 
         while (MAIN_ATTACK_KEY.consumeClick()) {
+            HammerModelRenderer.triggerSwing(false);
             if (holdingRequiem) {
-                RequiemStandRenderer.triggerAttack(shiftHeld);
+                RequiemStandRenderer.triggerAttack(shiftHeld, false, shiftHeld);
             }
             ModNetwork.CHANNEL.sendToServer(new AttackPacket(false, autoTargetEnabled, shiftHeld));
         }
 
         while (SECONDARY_ATTACK_KEY.consumeClick()) {
+            HammerModelRenderer.triggerSwing(true);
             if (holdingRequiem) {
-                RequiemStandRenderer.triggerAttack(false);
+                RequiemStandRenderer.triggerAttack(false, true, shiftHeld);
             }
             ModNetwork.CHANNEL.sendToServer(new AttackPacket(true, autoTargetEnabled, shiftHeld));
         }

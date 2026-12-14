@@ -1,17 +1,14 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-license="MIT"
+license="${mod_license}"
 
 [[mods]]
 modId="anvilofjustice"
 version="${mod_version}"
 displayName="Anvil of Justice"
 authors="Pro123play"
-description='''
-My take on the "Anvil of Justice" meme from a YouTuber I watched, bringing Gerson Boom's powers into Minecraft!
-
-Heavy work-in-progress mod. Coded using Google AI because I don't know how to code. Made with love by Pro123play. have fun!
-'''
+displayURL="https://github.com"
+description="""${mod_description}"""
 
 [[dependencies.anvilofjustice]]
     modId="forge"
@@ -23,6 +20,6 @@ Heavy work-in-progress mod. Coded using Google AI because I don't know how to co
 [[dependencies.anvilofjustice]]
     modId="minecraft"
     mandatory=true
-    versionRange="[1.20.1,1.21)"
+    versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
