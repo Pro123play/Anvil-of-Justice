@@ -155,3 +155,15 @@ _**ИСПОЛЬЗОВАННАЯ МУЗЫКА:**_
 
 ----
 **РАСКРЫТИЕ ИНФОРМАЦИИ ОБ ИСПОЛЬЗОВАНИИ ИИ (AI USE DISCLOSURE)**: в этом проекте ИИ использовался **только для написания кода / программирования** (так как я полный новичок в программировании и это мой самый первый мод). Больше он нигде не применялся — всё остальное написано и создано людьми.
+
+---
+
+⚖️ ***License & Copyright / Лицензия и авторские права***
+
+**(EN)**
+**Anvil of Justice** — Copyright (C) 2026 **Pro123play**.
+This mod is licensed under the **GNU General Public License v3.0 (GPL-3.0)**. You are free to use, modify, and distribute the code, provided that you give proper credit to the original author and distribute any derivative works under the same GPL-3.0 license. See the [LICENSE](LICENSE) file for details.
+
+**(RU)**
+**Anvil of Justice** — Copyright (C) 2026 **Pro123play**.
+Этот мод распространяется под лицензией **GNU General Public License v3.0 (GPL-3.0)**. Вы можете свободно использовать, изменять и распространять код при условии обязательного указания первоначального автора и сохранения той же лицензии GPL-3.0 для любых производных работ. Подробности в файле [LICENSE](LICENSE).
