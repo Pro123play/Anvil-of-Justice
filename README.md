@@ -15,7 +15,7 @@ Anvil of Justice is a combat Forge mod for Minecraft 1.20.1, heavily inspired by
 *   **Anvil of Justice: Requiem**: Awakens a full humanoid Stand behind your back that lunges forward and strikes enemies when you attack! Unlocks Stand's Rage barrage (Shift + Right Click) and THE WORLD! time-stop freeze (Shift + Left Click).
 *   **Undying Anvil of Justice**: Surrounds you with 3 orbiting anvils that automatically retaliate against attackers, plus a Parry Stance (Shift + Right Click) that blocks incoming hits and counters with triple damage.
 *   **Hammer Of Justice** (hotfix only): Summon falling anvils directly onto your targets or launch them straight forward like heavy projectiles. Features Old Warrior's Shockwave (Shift + Right Click) and Heavy Shot (Shift + Left Click). (crafted from _anvil of justice:requiem_, two vanilla anvils and two sticks (like normal picaxe))
-*   _Spear Of Justice_\* (Hotfix only placeholder, highly WIP, reqires fixing, will be added fully in 0.0.2 with its own stand) (craft from trident and enchanted golden apple)
+*   **_Spear Of Justice_** (Hotfix only placeholder, highly WIP, reqires fixing, will be added fully in 0.0.2 with its own stand) (craft from trident and enchanted golden apple)
 *   **???** (Secret Weapon): Rumors speak of a fourth, ultimate weapon forged from ancient legends… Can you discover how to awaken it? Rumours saying it belonged to one wise old turtle warrior back in the day and has immence power…
 
 🎵 **_Custom Soundtrack & Audio Category_**
@@ -65,7 +65,7 @@ temporary incompatible with "first person visible body" type mods (stand will co
 **MUSIC USED**:
 
 *   (insparation from): toby fox - the hammer of justice
-*   (regular "anvil of justice"): DELTARUNE - Hammer of Justice [Remix](https://www.youtube.com/watch?v=gCAktdvFs6s)
+*   (regular "anvil of justice"): DELTARUNE - Hammer of Justice \[Remix]\(https://www.youtube.com/watch?v=gCAktdvFs6s)
 *   (Anvil of Justice: Requiem): DELTARUNE - HAMMER OF JUSTICE REMIX (Vs. Gerson) ( [https://www.youtube.com/watch?v=ScCgvsjY8\_Q](https://www.youtube.com/watch?v=ScCgvsjY8_Q) )
 *   (Undying Anvil of Justice): Gerson Theme : "Hammer of Justice" (Deltarune) | EPIC VERSION ( [https://www.youtube.com/watch?v=FJQyqhU4HXY](https://www.youtube.com/watch?v=FJQyqhU4HXY) )
 *   (secret anvil of justice): OTSUCHI OF JUSTICE ( [https://www.youtube.com/watch?v=l3a6T3mEjH0](https://www.youtube.com/watch?v=l3a6T3mEjH0))
@@ -151,10 +151,10 @@ _**ИСПОЛЬЗОВАННАЯ МУЗЫКА:**_
 
 **КРУТОЙ АРТ, ИСПОЛЬЗОВАННЫЙ ДЛЯ ИКОНКИ** (вторая картинка по ссылке): [https://www.reddit.com/r/Undertale/comments/1lm6ue5/i\_decided\_to\_modify\_gersons\_sprite\_in\_undertale](https://www.reddit.com/r/Undertale/comments/1lm6ue5/i_decided_to_modify_gersons_sprite_in_undertale)
 
-----
+***
 
 **РАСКРЫТИЕ ИНФОРМАЦИИ ОБ ИСПОЛЬЗОВАНИИ ИИ (AI USE DISCLOSURE)**: в этом проекте ИИ использовался **только для написания кода / программирования** (так как я полный новичок в программировании и это мой самый первый мод). Больше он нигде не применялся — всё остальное написано и создано людьми.
-----
+***
 
 ⚖️ ***License & Copyright / Лицензия и авторские права***
 
