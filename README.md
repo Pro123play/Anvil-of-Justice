@@ -35,8 +35,12 @@ Anvil of Justice is a combat Forge mod for Minecraft 1.20.1, heavily inspired by
 
 *   All main weapons can be crafted on a Crafting Table (check JEI or the Recipe Book).
 *   Tip for true warriors (_alternative obtaining route~_ but it'll destroy challenge and vibe):
+<details>
+<summary>Spoiler</summary>
 
-<div class="spoiler">Try renaming a regular Anvil in an Anvil with the exact names of the weapons if you have enough XP levels that is~  </div>
+Try renaming a regular Anvil in an Anvil with the exact names of the weapons if you have enough XP levels that is~
+
+</details>
 
 ⚙️ **_Gamerules_**
 
@@ -114,8 +118,12 @@ Anvil of Justice — это боевой мод на Forge для Minecraft 1.20
 
 - Всё основное оружие можно скрафтить на верстаке (смотрите в JEI или Книге рецептов).
 - Совет для истинных воинов (альтернативный способ получения~ но это испортит челлендж и вайб):
+<details>
+<summary>Spoiler</summary>
 
-<div class="spoiler">попробуйте переименовать ванильную наковальню на наковальне в название той наковальни котрую хотите получить… если у вас конечно же достаточно опыта~</div>
+попробуйте переименовать ванильную наковальню на наковальне в название той наковальни котрую хотите получить… если у вас конечно же достаточно опыта~
+
+</details>
 
 ⚙️ _**Игровые правила (Gamerules)**_
 
