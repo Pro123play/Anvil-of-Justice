@@ -50,7 +50,7 @@ Try renaming a regular Anvil in an Anvil with the exact names of the weapons if 
 
 **_some words from mod autor:_**
 
-my name is Proton (yes its my real name) and this mod was created for fun and because "why da flip not? i wanted to create a minecraft mod for a long time already". mod is posted to [ CurseForge ](link is pending approval) and [ Modrinth ](link is pending approval) . i want it to be opensource so it can be proven it's not malicious or something and to keep changelogs there, but i dont want my mod to be stolen or something...
+my name is Proton (yes its my real name) and this mod was created for fun and because "why da flip not? i wanted to create a minecraft mod for a long time already". mod is posted to [CurseForge](https://www.curseforge.com/minecraft/mc-mods/the-anvil-of-justice) and [ Modrinth ](link is pending approval) . i want it to be opensource so it can be proven it's not malicious or something and to keep changelogs there, but i dont want my mod to be stolen or something...
 
 lets set the rules: if you take anything from my mod (or fork it) you give credits to me. i dont mind of help, ideas and suggestions for improvements, they are welcome. i dont know how to work with github yet, but helpful pull requests are welcome(if i manage to understand how it works). forks are not welcome if i'm not credited as source.
 
@@ -128,9 +128,9 @@ Anvil of Justice — это боевой мод на Forge для Minecraft 1.20
 
 **_несколько слов от автора мода:_**
 
-Меня зовут Протон (да, это моё настоящее имя). Этот мод я создал по приколу, по рофлу — просто потому, что «почему бы и нет? Давно хотел сделать что-то подобное для Minecraft». мод выложен  на [ CurseForge ](ссылка появится здесь после одобрения мода) и на [ Modrinth ](ссылка появится здесь после одобрения мода) . хочу сделать его открытым исходным кодом, чтобы можно было убедиться в отсутствии вредоносного кода, а также вести там список изменений; правда, не хотелось бы, чтобы мой мод кто-то своровал...).
+Меня зовут Протон (да, это моё настоящее имя). Этот мод я создал по приколу, по рофлу — просто потому, что «почему бы и нет? Давно хотел сделать что-то подобное для Minecraft». мод выложен  на [ CurseForge ](https://www.curseforge.com/minecraft/mc-mods/the-anvil-of-justice) и на [ Modrinth ](ссылка появится здесь после одобрения мода) . хочу сделать его открытым исходным кодом, чтобы можно было убедиться в отсутствии вредоносного кода, а также вести там список изменений; правда, не хотелось бы, чтобы мой мод кто-то своровал...).
 
-Давайте установим правила: если вы используете что-либо из моего мода (или делаете форк), обязательно укажите авторство с сылкой на оригинал. Я всегда рад помощи, идеям и предложениям по улучшению — добро пожаловать! С GitHub я пока работаю не очень уверенно, но полезные пул-реквесты (pull requests) принимаю (если разберусь, как именно они устроены). Создание форков без указания меня как первоначального автора — не приветствуется.
+Давайте установим правила: если вы используете что-либо из моего мода (или делаете форк), обязательно укажите авторство с сылкой на оригинал. Я всегда рад помощи, идеям и предложениям по улучшению — добро пожаловать! С GitHub я пока работаю не очень уверенно, но полезные пул-реквесты (pull requests) принимаю (если разберусь, как именно они работают). Создание форков без указания меня как первоначального автора — не приветствуется.
 
 Для идей, предложений, сообщений об ошибках и обратной связи есть мой Discord-сервер ( [дискорд автора ](https://discord.gg/72YDxrkkZp) ). Даже если я редко бываю онлайн (из-за работы в реальной жизни и личных обстоятельств), я всё равно всё увижу. Если что-то требует срочного внимания, можете смело меня упомянуть (пингануть).
 
