@@ -13,6 +13,8 @@ public class AnvilConfig {
     public enum SecretMusicMode { ANTIENT, JOJO, EPIC, CUSTOM }
     public enum SpearMusicMode { PLACEHOLDER, CUSTOM }
     public enum StandType { WITH_HELMET, NO_HELMET }
+    public enum AnvilCleanupMode { ONLY_MOD_ANVILS, ALL_ANVILS }
+    public enum UndyneStandVisibility { ALWAYS, ATTACK_ONLY }
 
     public static final ForgeConfigSpec.EnumValue<NormalMusicMode> NORMAL_MUSIC_MODE;
     public static final ForgeConfigSpec.ConfigValue<String> CUSTOM_NORMAL_MUSIC_PATH;
@@ -27,7 +29,7 @@ public class AnvilConfig {
     public static final ForgeConfigSpec.EnumValue<NormalMusicMode> HAMMER_MUSIC_MODE;
     public static final ForgeConfigSpec.ConfigValue<String> CUSTOM_HAMMER_MUSIC_PATH;
     public static final ForgeConfigSpec.IntValue STAND_ANIM_DURATION_TICKS;
-
+    public static final ForgeConfigSpec.DoubleValue HAMMER_MELEE_DAMAGE;
     public static final ForgeConfigSpec.EnumValue<StandType> STAND_TYPE;
     public static final ForgeConfigSpec.DoubleValue PARTICLE_MULTIPLIER;
     public static final ForgeConfigSpec.IntValue COOLDOWN_TICKS;
@@ -48,9 +50,34 @@ public class AnvilConfig {
     public static final ForgeConfigSpec.IntValue RING_ANVIL_COUNT;
     public static final ForgeConfigSpec.IntValue UNDYING_WILL_COOLDOWN_SECONDS;
     public static final ForgeConfigSpec.IntValue DEBUG_TRIAL_USES;
+    public static final ForgeConfigSpec.EnumValue<AnvilCleanupMode> ANVIL_CLEANUP_MODE;
+    public static final ForgeConfigSpec.EnumValue<UndyneStandVisibility> UNDYNE_STAND_VISIBILITY;
+    public static final ForgeConfigSpec.BooleanValue UNDYNE_STAND_HEAD_TRACKING;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> BREAKABLE_BLOCKS_IN_FLIGHT;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> FLIGHT_BREAK_BLACKLIST;
+
     static {
         BUILDER.push("Customisation");
 
+        BREAKABLE_BLOCKS_IN_FLIGHT = BUILDER.comment("Список ID блоков или тегов (#...), которые наковальня ломает в полёте.")
+                .defineListAllowEmpty("breakableBlocksInFlight",
+                        List.of("#minecraft:leaves", "minecraft:bamboo", "minecraft:bamboo_sapling",
+                                "#minecraft:flowers", "minecraft:grass", "minecraft:tall_grass",
+                                "minecraft:fern", "minecraft:large_fern", "minecraft:vine", "minecraft:snow"),
+                        obj -> obj instanceof String);
+        FLIGHT_BREAK_BLACKLIST = BUILDER.comment("Чёрный список блоков (ID или тег #...), которые наковальня НИКОГДА не сломает в полёте.")
+                .defineListAllowEmpty("flightBreakBlacklist",
+                        List.of("minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch",
+                                "minecraft:soul_wall_torch", "minecraft:redstone_torch", "minecraft:redstone_wall_torch"),
+                        obj -> obj instanceof String);
+        ANVIL_CLEANUP_MODE = BUILDER.comment("Режим очистки наковален: ONLY_MOD_ANVILS (только наковальни мода) или ALL_ANVILS (любые наковальни в месте падения).")
+                .defineEnum("anvilCleanupMode", AnvilCleanupMode.ONLY_MOD_ANVILS);
+        HAMMER_MELEE_DAMAGE = BUILDER.comment("Урон Hammer of Justice в режиме ближнего боя (меча).")
+                .defineInRange("hammerMeleeDamage", 11.0, 1.0, 100.0);
+        UNDYNE_STAND_VISIBILITY = BUILDER.comment("Отображение Стенда Андайн: ALWAYS (всегда при удержании копья) или ATTACK_ONLY (только при атаках).")
+                .defineEnum("undyneStandVisibility", UndyneStandVisibility.ALWAYS);
+        UNDYNE_STAND_HEAD_TRACKING = BUILDER.comment("Поворачивать ли шлем Стенда Андайн вслед за взглядом игрока.")
+                .define("undyneStandHeadTracking", true);
         STAND_TYPE = BUILDER.comment("Внешний вид Стенда: WITH_HELMET или NO_HELMET.")
                 .defineEnum("standType", StandType.WITH_HELMET);
         PARTICLE_MULTIPLIER = BUILDER.comment("Множитель частиц (0.0 = отключить, 1.0 = норма, до 3.0 = ярко).")
@@ -155,6 +182,15 @@ public class AnvilConfig {
         STAND_ANIM_DURATION_TICKS.set(7);
         HAMMER_MUSIC_MODE.set(NormalMusicMode.ORIG);
         CUSTOM_HAMMER_MUSIC_PATH.set("");
+        UNDYNE_STAND_VISIBILITY.set(UndyneStandVisibility.ALWAYS);
+        UNDYNE_STAND_HEAD_TRACKING.set(true);
+        HAMMER_MELEE_DAMAGE.set(11.0);
+        ANVIL_CLEANUP_MODE.set(AnvilCleanupMode.ONLY_MOD_ANVILS);
+        BREAKABLE_BLOCKS_IN_FLIGHT.set(List.of("#minecraft:leaves", "minecraft:bamboo", "minecraft:bamboo_sapling",
+                "#minecraft:flowers", "minecraft:grass", "minecraft:tall_grass",
+                "minecraft:fern", "minecraft:large_fern", "minecraft:vine", "minecraft:snow"));
+        FLIGHT_BREAK_BLACKLIST.set(List.of("minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch",
+                "minecraft:soul_wall_torch", "minecraft:redstone_torch", "minecraft:redstone_wall_torch"));
         SPEC.save();
     }
 }

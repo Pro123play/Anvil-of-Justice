@@ -19,6 +19,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.List;
 
@@ -76,12 +80,33 @@ public class JusticeAnvilEntity extends FallingBlockEntity {
         this.setDeltaMovement(velocity);
     }
 
+    private boolean matchesBlockList(BlockState state, List<? extends String> entries) {
+        ResourceLocation blockId = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        for (String entry : entries) {
+            if (entry == null || entry.isBlank()) continue;
+            String clean = entry.trim();
+            if (clean.startsWith("#")) {
+                ResourceLocation tagId = ResourceLocation.tryParse(clean.substring(1));
+                if (tagId != null && state.is(TagKey.create(Registries.BLOCK, tagId))) {
+                    return true;
+                }
+            } else if (blockId != null && blockId.toString().equals(clean)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private boolean isSoftOrLeafBlock(BlockState state) {
         if (state.isAir() || !state.getFluidState().isEmpty()) return false;
-        if (state.is(Blocks.ANVIL) || state.is(Blocks.CHIPPED_ANVIL) || state.is(Blocks.DAMAGED_ANVIL) || state.getDestroySpeed(this.level(), BlockPos.ZERO) < 0) {
+        if (state.is(Blocks.ANVIL) || state.is(Blocks.CHIPPED_ANVIL) || state.is(Blocks.DAMAGED_ANVIL)
+                || state.getDestroySpeed(this.level(), BlockPos.ZERO) < 0) {
             return false;
         }
-        return state.is(BlockTags.LEAVES) || state.getCollisionShape(this.level(), BlockPos.ZERO).isEmpty();
+        if (matchesBlockList(state, AnvilConfig.FLIGHT_BREAK_BLACKLIST.get())) {
+            return false;
+        }
+        return matchesBlockList(state, AnvilConfig.BREAKABLE_BLOCKS_IN_FLIGHT.get());
     }
 
     private void breakSoftBlocksInPath(ServerLevel serverLevel, Vec3 velocity) {

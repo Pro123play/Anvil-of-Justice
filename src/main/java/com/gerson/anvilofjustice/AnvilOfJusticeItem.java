@@ -82,12 +82,24 @@ public class AnvilOfJusticeItem extends Item {
     }
 
     @Override
-    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+    public Multimap<Attribute, AttributeModifier> getAttributeModifiers(EquipmentSlot slot, ItemStack stack) {
         if (tier == AnvilTier.HAMMER && slot == EquipmentSlot.MAINHAND) {
-            return this.hammerModifiers;
+            double damage = AnvilConfig.HAMMER_MELEE_DAMAGE.get();
+            ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
+            builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", damage - 1.0D, AttributeModifier.Operation.ADDITION));
+            builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", -2.2D, AttributeModifier.Operation.ADDITION));
+            return builder.build();
         }
-        return super.getDefaultAttributeModifiers(slot);
+        return super.getAttributeModifiers(slot, stack);
     }
+
+    public static boolean isHammerMeleeMode(ItemStack stack) {
+        return stack.getItem() instanceof AnvilOfJusticeItem item
+                && item.getEffectiveTier() == AnvilTier.HAMMER
+                && stack.hasTag()
+                && stack.getTag().getBoolean("MeleeMode");
+    }
+
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
@@ -186,6 +198,11 @@ public class AnvilOfJusticeItem extends Item {
         } else if (eff == AnvilTier.HAMMER) {
             tooltip.add(Component.translatable("tooltip.anvilofjustice.hammer_of_justice")
                     .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC));
+            boolean melee = isHammerMeleeMode(stack);
+            tooltip.add(Component.translatable(melee
+                            ? "tooltip.anvilofjustice.hammer_mode_melee"
+                            : "tooltip.anvilofjustice.hammer_mode_ranged")
+                    .withStyle(melee ? ChatFormatting.GOLD : ChatFormatting.AQUA));
         } else if (eff == AnvilTier.REQUIEM) {
             tooltip.add(Component.literal("\"I'm ancient!\"")
                     .withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
@@ -254,12 +271,16 @@ public class AnvilOfJusticeItem extends Item {
     }
 
     public void performAttack(Level level, Player player, boolean isSecondary, boolean autoTarget, boolean isShiftDown) {
+
         if (level.isClientSide || player.getCooldowns().isOnCooldown(this)) return;
 
         AnvilTier eff = getEffectiveTier();
         boolean shiftActive = isShiftDown || player.isShiftKeyDown();
 
         ItemStack heldStack = (player.getMainHandItem().getItem() == this) ? player.getMainHandItem() : player.getOffhandItem();
+        if (eff == AnvilTier.HAMMER && isHammerMeleeMode(heldStack)) {
+            return;
+        }
         if (isTrial() && !heldStack.isEmpty()) {
             consumeTrialCharge(heldStack, player);
         }
