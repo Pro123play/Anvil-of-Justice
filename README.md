@@ -5,7 +5,7 @@
 
 _"I'm old!"_ (c) Gerson Boom
 
-Anvil of Justice is a combat Forge mod for Minecraft 1.20.1, heavily inspired by Gerson Boom (Undertale / Deltarune) and JoJo's Bizarre Adventure, bringing Gerson Boom's powers to minecraft~ Wield legendary heavy anvils, summon a Stand behind your back, and make enemies run in fear from the ringing … of THE ANVIL OF JUSTICE!
+Anvil of Justice is a combat Forge mod for Minecraft 1.20.1, heavily inspired by Gerson Boom & Undyne (Undertale / Deltarune) and JoJo's Bizarre Adventure, bringing their legendary powers to Minecraft~ Wield heavy anvils, awaken Stands behind your back, and make enemies run in fear from the ringing … of THE ANVIL OF JUSTICE!
 
 ✨ Mod's Key Features
 
@@ -14,22 +14,23 @@ Anvil of Justice is a combat Forge mod for Minecraft 1.20.1, heavily inspired by
 *   **Anvil of Justice**: Summon falling anvils directly onto your targets or launch them straight forward like heavy projectiles. Features Old Warrior's Shockwave (Shift + Right Click) and Heavy Shot (Shift + Left Click).
 *   **Anvil of Justice: Requiem**: Awakens a full humanoid Stand behind your back that lunges forward and strikes enemies when you attack! Unlocks Stand's Rage barrage (Shift + Right Click) and THE WORLD! time-stop freeze (Shift + Left Click).
 *   **Undying Anvil of Justice**: Surrounds you with 3 orbiting anvils that automatically retaliate against attackers, plus a Parry Stance (Shift + Right Click) that blocks incoming hits and counters with triple damage.
-*   **Hammer Of Justice** (hotfix only): Summon falling anvils directly onto your targets or launch them straight forward like heavy projectiles. Features Old Warrior's Shockwave (Shift + Right Click) and Heavy Shot (Shift + Left Click). (crafted from _anvil of justice:requiem_, two vanilla anvils and two sticks (like normal picaxe))
-*   **_Spear Of Justice_** (Hotfix only placeholder, highly WIP, reqires fixing, will be added fully in 0.0.2 with its own stand) (craft from trident and enchanted golden apple)
-*   **???** (Secret Weapon): Rumors speak of a fourth, ultimate weapon forged from ancient legends… Can you discover how to awaken it? Rumours saying it belonged to one wise old turtle warrior back in the day and has immence power…
+*   **Hammer of Justice**: Upgraded heavy warhammer crafted from _Anvil of Justice: Requiem_, two vanilla anvils, and two sticks! Press **`Left Alt`** (rebindable in Controls) to switch on the fly between **Ranged Mode** (summoning/throwing anvils) and **Close Combat Mode** (heavy melee weapon with configurable damage).
+*   **Spear of Justice**: Awakens **Undyne's Stand** forged from enchanted anvils on your left side — complete with a knight helm, flowing red ponytail, spear on the back, and full combat/barrage animations! Throw piercing spears of justice, summon anvils on impact, or unleash a multi-spear barrage (Shift + Right Click). Crafted from a Trident and an Enchanted Golden Apple.
+*   **???** (Secret Weapon): Rumors speak of a hidden ultimate weapon forged from ancient legends… Can you discover how to awaken it? Rumors say it belonged to one wise old turtle warrior back in the day and holds immense power…
 
 🎵 **_Custom Soundtrack & Audio Category_**
 
-*   Each weapon tier plays its own dynamic theme music while held!
+*   Each weapon plays its own dynamic theme music while held!
 *   Adds a dedicated _Music of Justice_ volume slider right in Minecraft's Music & Sounds settings.
 *   Supports custom .ogg tracks via the config file!
 
 🎯 **_Quality of Life & Customization_**
 
-*   **Auto-Target Toggle** (R by default): Lock onto the nearest visible enemy in your field of view.
-*   **Environment Safe**: Holding any Anvil of Justice prevents accidental block breaking while keeping the swing animation, and flying anvils slice cleanly through leaves and tall grass without losing momentum.
+*   **Auto-Target Toggle** (`R` by default): Lock onto the nearest visible enemy in your field of view.
+*   **Environment Safe & Smart Block Breaking**: Holding any Anvil of Justice prevents accidental block breaking while keeping the swing animation. Flying anvils slice cleanly through configurable soft blocks/tags (leaves, bamboo, tall grass, flowers by default) while respecting a customizable blacklist (protecting torches by default!).
+*   **Flexible Anvil Cleanup**: Choose in config whether to clean up only mod-spawned anvils (`ONLY_MOD_ANVILS`) or all anvils in the impact zone (`ALL_ANVILS`).
 *   **Custom Advancements**: Follow a dedicated advancement tab with hidden secrets.
-*   **Configurable Everything**: Fully compatible with _Configured_ (optional) to customize damage, cooldowns, Stand appearance (With Helmet / No Helmet), ability durations, and custom music paths.
+*   **Configurable Everything**: Fully compatible with _Configured_ (optional) to customize damage, melee hammer damage, cooldowns, Stand appearance & visibility, block break lists, ability durations, and custom music paths.
 
 🛠️ **_Crafting & Secrets_**
 
@@ -44,9 +45,9 @@ Try renaming a regular Anvil in an Anvil with the exact names of the weapons if 
 
 ⚙️ **_Gamerules_**
 
-*   anvilOfJusticeDamage — Base damage dealt by falling anvils.
-*   anvilOfJusticeKillStayTicks / anvilOfJusticeMissStayTicks — How long placed anvils remain before vanishing.
-*   anvilOfJusticePlaceOnMiss — Toggle whether missed anvils place as blocks.
+*   `anvilOfJusticeDamage` — Base damage dealt by falling anvils.
+*   `anvilOfJusticeKillStayTicks` / `anvilOfJusticeMissStayTicks` — How long placed anvils remain before vanishing.
+*   `anvilOfJusticePlaceOnMiss` — Toggle whether missed anvils place as blocks.
 
 💬 **_some words from mod autor:_**
 
@@ -60,11 +61,11 @@ Creating videos about the mod or including it in modpacks is welcome; I’d be h
 
 ⚠️ _**known issues & incompatibilities**_
 
-temporary incompatible with "first person visible body" type mods (stand will cover the view. will be fixed in 0.0.2-Alpha)
+temporary incompatible with "first person visible body" type mods (standы will cover the view when you attack. _propably_ will be fixed in future updates )
 
 🎶 **_Music Credits & Credits in general_**
 
-• Inspired by Hammer of Justice (Undertale / Deltarune) & JoJo remixes. **All credit for the original melodies and fan remixes goes to their respective creators** and listed below
+• Inspired by Hammer of Justice & Spear of Justice (Undertale / Deltarune) & JoJo remixes. **All credit for the original melodies and fan remixes goes to their respective creators** and listed below
 
 **MUSIC USED**:
 
@@ -77,9 +78,7 @@ temporary incompatible with "first person visible body" type mods (stand will co
 **AWSOME ART USED FOR ICON** (second picture in link provided): [https://www.reddit.com/r/Undertale/comments/1lm6ue5/i\_decided\_to\_modify\_gersons\_sprite\_in\_undertale](https://www.reddit.com/r/Undertale/comments/1lm6ue5/i_decided_to_modify_gersons_sprite_in_undertale)
 
 ***
-
 **_AI USE DISCLOSURE_**: in this project ai used **only for code/programming** (because im a complete noob in programming and its my first ever mod). its only where it was used. everything else is written/created by fellow humans.
-
 ***
 
 (RU)
@@ -88,18 +87,18 @@ temporary incompatible with "first person visible body" type mods (stand will co
 
 _"I'm old!"_ (c) Герсон Бум
 
-Anvil of Justice — это боевой мод на Forge для Minecraft 1.20.1, вдохновлённый Герсоном Бумом (Undertale / Deltarune) и JoJo's Bizarre Adventure, переносящий силы Герсона Бума в Minecraft~ Овладейте легендарными тяжёлыми наковальнями, призовите Стенд за своей спиной и заставьте врагов бежать в страхе от звона … НАКОВАЛЬНИ ПРАВОСУДИЯ!
+Anvil of Justice — это боевой мод на Forge для Minecraft 1.20.1, вдохновлённый Герсоном Бумом и Андайн (Undertale / Deltarune), а также JoJo's Bizarre Adventure, переносящий их легендарные силы в Minecraft~ Овладейте тяжёлыми наковальнями, призовите Стенды за своей спиной и заставьте врагов бежать в страхе от звона … НАКОВАЛЬНИ ПРАВОСУДИЯ!
 
 ✨ Ключевые особенности мода
 
 ⚒️ _**Легендарное оружие и механика Стенда**_
 
 - **Наковальня правосудия**: Призывайте падающие наковальни прямо на головы врагов или запускайте их по прямой как тяжёлые снаряды. Включает приёмы «Ударная волна старого воина» (Shift + ПКМ) и «Тяжёлый выстрел» (Shift + ЛКМ).
-- **Наковальня правосудия: Реквием**: Пробуждает полноценный гуманоидный Стенд за вашей спиной, который вылетает вперёд и бьёт врагов при атаке! Открывает шквал «Ярость Стенда» (Shift + ПКМ) и остановку времени «THE WARUDO!» (Shift + ЛКМ). **и да, это ДжоДжо референс.**
+- **Наковальня правосудия: Реквием**: Пробуждает полноценный гуманоидный Стенд за вашей спиной, который вылетает вперёд и бьёт врагов при атаке! Открывает шквал «Ярость Стенда» (Shift + ПКМ) и остановку времени «THE WARUDO!» (Shift + ЛКМ). **И да, это ДжоДжо референс.**
 - **Наковальня правосудия: Бессмертие**: Окружает вас 3 орбитальными наковальнями, автоматически атакующими обидчиков, а также даёт «Стойку парирования» (Shift + ПКМ), блокирующую удары и отвечающую тройным уроном.
-- **Молот правосудия** (только в хотфиксе): призывайте падающие наковальни прямо на цели или запускайте их вперёд, словно тяжёлые снаряды. Включает способности «Ударная волна древнего воина» (Shift + правая кнопка мыши) и «Мощный выстрел» (Shift + левая кнопка мыши). (создаётся из предмета «Наковальня правосудия: Реквием», двух обычных наковален и двух палок — по аналогии с крафтом кирки)
--  **Копьё правосудия** (эксклюзив хотфикса, плейсхолдер ; находится на очень ранней стадии разработки и требует доработки; полноценно будет добавлено в версии 0.0.2, включая собственный стенд) (создаётся из трезубца и зачарованного золотого яблока)
- - **???** (Секретное оружие): Ходят слухи о четвёртом, ультимативном оружии, выкованном из древних легенд… Сможете ли вы узнать, как его пробудить? Легенды гласят, что когда-то оно принадлежало одной старой и мудрой черепахе-воину и обладает колоссальной силой…
+- **Молот правосудия (Hammer of Justice)**: Улучшенный боевой молот, создаваемый из _Наковальни правосудия: Реквием_, двух обычных наковален и двух палок! Нажатие **`Left Alt`** (настраивается в управлении) переключает молот между **режимом дальнего боя** (бросок наковален) и **ближним боем** (тяжёлое оружие ближнего боя с настраиваемым уроном).
+- **Копьё правосудия (Spear of Justice)**: Пробуждает **Стенд Андайн** из зачарованных наковален слева от игрока — с рыцарским шлемом, развевающимся красным хвостом волос, копьём за спиной и полными анимациями ударов и шквала! Позволяет метать пробивающие копья правосудия, призывать наковальни при попадании и запускать залп копий (Shift + ПКМ). Создаётся из трезубца и зачарованного золотого яблока.
+- **???** (Секретное оружие): Ходят слухи о скрытом ультимативном оружии, выкованном из древних легенд… Сможете ли вы узнать, как его пробудить? Легенды гласят, что когда-то оно принадлежало одной старой и мудрой черепахе-воину и обладает колоссальной силой…
 
 🎵 _**Кастомный саундтрек и категория звука**_
 
@@ -109,10 +108,11 @@ Anvil of Justice — это боевой мод на Forge для Minecraft 1.20
 
 🎯 _**Удобство игры и кастомизация**_
 
--   **Переключение авто-таргета** (клавиша R по умолчанию): Фиксирует прицел на ближайшем видимом враге в поле зрения.
--   **Безопасность для окружения**: Пока вы держите любую Наковальню правосудия, случайное разрушение блоков отключено (с сохранением анимации замаха), а летящие наковальни чисто прорубают листву и высокую траву, не теряя скорости.
+-   **Переключение авто-таргета** (клавиша `R` по умолчанию): Фиксирует прицел на ближайшем видимом враге в поле зрения.
+-   **Безопасность для окружения и умное разрушение блоков**: Пока вы держите любую Наковальню правосудия, случайное разрушение блоков отключено (с сохранением анимации замаха). Летящие наковальни чисто прорубают настраиваемый список мягких блоков и тегов (по умолчанию листву, бамбук, траву и цветы), но уважают чёрный список блоков (по умолчанию защищает все факелы!).
+-   **Гибкая очистка наковален**: В конфиге можно выбрать, удалять ли только наковальни мода (`ONLY_MOD_ANVILS`) или все наковальни в зоне падения (`ALL_ANVILS`).
 -   **Кастомные достижения**: Отдельная вкладка достижений со скрытыми секретами.
--   **Полная настраиваемость**: Полностью совместим с _Configured_ (опционально) для настройки урона, перезарядки, внешнего вида Стенда (В шлеме / Без шлема), длительности способностей и путей к своей музыке.
+-   **Полная настраиваемость**: Полностью совместим с _Configured_ (опционально) для настройки урона, ближнего урона молота, перезарядки, внешнего вида и видимости Стендов, списков разрушаемых блоков, длительности способностей и путей к своей музыке.
 
 🛠️ _**Крафт и секреты**_
 
@@ -127,11 +127,9 @@ Anvil of Justice — это боевой мод на Forge для Minecraft 1.20
 
 ⚙️ _**Игровые правила (Gamerules)**_
 
--   anvilOfJusticeDamage — базовый урон от падающих наковален.
--   anvilOfJusticeKillStayTicks / anvilOfJusticeMissStayTicks — как долго поставленные наковальни остаются на земле перед исчезновением.
--   anvilOfJusticePlaceOnMiss — переключатель, ставить ли блок наковальни при промахе.
-
-💬 **_несколько слов от автора мода:_**
+-   `anvilOfJusticeDamage` — базовый урон от падающих наковален.
+-   `anvilOfJusticeKillStayTicks` / `anvilOfJusticeMissStayTicks` — как долго поставленные наковальни остаются на земле перед исчезновением.
+-   `anvilOfJusticePlaceOnMiss` — переключатель, ставить ли блок наковальни при промахе.
 
 Меня зовут Протон (да, это моё настоящее имя). Этот мод я создал по приколу, по рофлу — просто потому, что «почему бы и нет? Давно хотел сделать что-то подобное для Minecraft».мод уже загружен на  [ Modrinth ](https://modrinth.com/mod/the-anvil-of-justice) ,[ CurseForge ](https://www.curseforge.com/minecraft/mc-mods/the-anvil-of-justice) и на  [ github ](https://github.com/Pro123play/Anvil-of-Justice), (хочу сделать его открытым исходным кодом, чтобы можно было убедиться в отсутствии вредоносного кода, а также вести там список изменений; правда, не хотелось бы, чтобы мой мод кто-то своровал…).
 
@@ -143,11 +141,11 @@ Anvil of Justice — это боевой мод на Forge для Minecraft 1.20
 
 ⚠️ _**известные проблемы и несовместимости**_
 
-временная несовместимость с модами, добавляющими видимое тело персонажа при виде от первого лица (стенд будет перекрывать обзор; будет исправлено в версии 0.0.2-Alpha)
+временная несовместимость с модами, добавляющими видимое тело персонажа при виде от первого лица (стенды будут перекрывать обзор при атаках; _возможно_ будет исправлено в будущих обновлениях)
 
 🎶 _**Авторы музыки и благодарности**_
 
-*   Вдохновлено Hammer of Justice (Undertale / Deltarune) и ремиксами по JoJo. Все права на оригинальные мелодии и фанатские ремиксы принадлежат их авторам, подробный список приведён ниже
+*   Вдохновлено Hammer of Justice и Spear of Justice (Undertale / Deltarune) и ремиксами по JoJo. Все права на оригинальные мелодии и фанатские ремиксы принадлежат их авторам, подробный список приведён ниже
 
 _**ИСПОЛЬЗОВАННАЯ МУЗЫКА:**_
 
@@ -160,7 +158,6 @@ _**ИСПОЛЬЗОВАННАЯ МУЗЫКА:**_
 **КРУТОЙ АРТ, ИСПОЛЬЗОВАННЫЙ ДЛЯ ИКОНКИ** (вторая картинка по ссылке): [https://www.reddit.com/r/Undertale/comments/1lm6ue5/i\_decided\_to\_modify\_gersons\_sprite\_in\_undertale](https://www.reddit.com/r/Undertale/comments/1lm6ue5/i_decided_to_modify_gersons_sprite_in_undertale)
 
 ***
-
 **РАСКРЫТИЕ ИНФОРМАЦИИ ОБ ИСПОЛЬЗОВАНИИ ИИ (AI USE DISCLOSURE)**: в этом проекте ИИ использовался **только для написания кода / программирования** (так как я полный новичок в программировании и это мой самый первый мод). Больше он нигде не применялся — всё остальное написано и создано людьми.
 ***
 
