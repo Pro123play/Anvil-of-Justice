@@ -61,7 +61,13 @@ Creating videos about the mod or including it in modpacks is welcome; I’d be h
 
 ⚠️ _**known issues & incompatibilities**_
 
-temporary incompatible with "first person visible body" type mods (standы will cover the view when you attack. _propably_ will be fixed in future updates )
+all fixed
+
+📌 _**Important Notice Regarding Older Source Code Archives**_
+
+*   In releases **prior to `v0.3-beta`**, the repository's source code was pushed/updated **after** the GitHub release tags were created. Because of this, the auto-generated `Source code (zip)` / `Source code (tar.gz)` archives attached to older releases **do not match** their respective compiled `.jar` files (in most cases, they contain the code from the previous version).
+*   This has been **fixed starting with `v0.3-beta`** — from `v0.3-beta` onward, the source code in every release accurately matches the built mod! If you want to inspect the up-to-date code, please check `v0.3-beta` or the latest repository branch.
+
 
 🎶 **_Music Credits & Credits in general_**
 
@@ -141,7 +147,13 @@ Anvil of Justice — это боевой мод на Forge для Minecraft 1.20
 
 ⚠️ _**известные проблемы и несовместимости**_
 
-временная несовместимость с модами, добавляющими видимое тело персонажа при виде от первого лица (стенды будут перекрывать обзор при атаках; _возможно_ будет исправлено в будущих обновлениях)
+на данный момент всё исправлено
+
+📌 _**Важное примечание об архивах исходного кода в старых релизах**_
+
+*   В релизах **до версии `v0.3-beta`** исходный код в репозитории обновлялся уже **после** создания тегов и релиз-пакетов. Из-за этого автоматически прикреплённые архивы `Source code (zip)` / `Source code (tar.gz)` в старых релизах **не соответствуют** скомпилированным `.jar`-файлам этих версий (в большинстве случаев там лежит код от предыдущей версии).
+*   Начиная с **`v0.3-beta`**, это **исправлено** — теперь исходный код в каждом релизе полностью соответствует актуальной сборке мода! Если вы хотите изучить или проверить код, смотрите релиз `v0.3-beta` или актуальную ветку репозитория.
+
 
 🎶 _**Авторы музыки и благодарности**_
 
