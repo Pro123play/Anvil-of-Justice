@@ -26,13 +26,13 @@ public class ModItems {
             () -> new AnvilOfJusticeItem(AnvilOfJusticeItem.AnvilTier.HAMMER));
 
     public static final RegistryObject<Item> SPEAR_OF_JUSTICE = ITEMS.register("spear_of_justice",
-            () -> new AnvilOfJusticeItem(AnvilOfJusticeItem.AnvilTier.SPEAR));
+            () -> new SpearOfJusticeItem(AnvilOfJusticeItem.AnvilTier.SPEAR));
 
     public static final RegistryObject<Item> TRIAL_TRUE_ANVIL = ITEMS.register("trial_true_anvil_of_justice",
             () -> new AnvilOfJusticeItem(AnvilOfJusticeItem.AnvilTier.TRIAL_TRUE));
 
     public static final RegistryObject<Item> TRIAL_SPEAR_OF_JUSTICE = ITEMS.register("trial_spear_of_justice",
-            () -> new AnvilOfJusticeItem(AnvilOfJusticeItem.AnvilTier.TRIAL_SPEAR));
+            () -> new SpearOfJusticeItem(AnvilOfJusticeItem.AnvilTier.TRIAL_SPEAR));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

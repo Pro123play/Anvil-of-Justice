@@ -145,6 +145,13 @@ public class RequiemStandRenderer {
     }
     @SubscribeEvent
     public static void onRenderPlayerPost(RenderPlayerEvent.Post event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.getEntity() == mc.player
+                && mc.options.getCameraType().isFirstPerson()
+                && mc.screen == null) {
+            return;
+        }
+
         Player player = event.getEntity();
         if (player.isSpectator() || player.isInvisible() || !isHoldingRequiem(player)) return;
         if (player == Minecraft.getInstance().player && Minecraft.getInstance().options.getCameraType().isFirstPerson()) return;

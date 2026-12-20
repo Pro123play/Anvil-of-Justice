@@ -1,9 +1,11 @@
 package com.gerson.anvilofjustice;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ThrownTrident;
@@ -16,6 +18,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.List;
 
 public class JusticeSpearEntity extends ThrownTrident {
 
@@ -48,13 +53,34 @@ public class JusticeSpearEntity extends ThrownTrident {
     @Override
     public void playerTouch(Player player) {
     }
+
+    private boolean matchesBlockList(BlockState state, List<? extends String> entries) {
+        ResourceLocation blockId = ForgeRegistries.BLOCKS.getKey(state.getBlock());
+        for (String entry : entries) {
+            if (entry == null || entry.isBlank()) continue;
+            String clean = entry.trim();
+            if (clean.startsWith("#")) {
+                ResourceLocation tagId = ResourceLocation.tryParse(clean.substring(1));
+                if (tagId != null && state.is(TagKey.create(Registries.BLOCK, tagId))) {
+                    return true;
+                }
+            } else if (blockId != null && blockId.toString().equals(clean)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private boolean isSoftOrLeafBlock(BlockState state) {
         if (state.isAir() || !state.getFluidState().isEmpty()) return false;
         if (state.is(Blocks.ANVIL) || state.is(Blocks.CHIPPED_ANVIL) || state.is(Blocks.DAMAGED_ANVIL)
                 || state.getDestroySpeed(this.level(), BlockPos.ZERO) < 0) {
             return false;
         }
-        return state.is(BlockTags.LEAVES) || state.getCollisionShape(this.level(), BlockPos.ZERO).isEmpty();
+        if (matchesBlockList(state, AnvilConfig.FLIGHT_BREAK_BLACKLIST.get())) {
+            return false;
+        }
+        return matchesBlockList(state, AnvilConfig.BREAKABLE_BLOCKS_IN_FLIGHT.get());
     }
 
     private void breakSoftBlocksInPath(ServerLevel serverLevel) {
@@ -97,7 +123,7 @@ public class JusticeSpearEntity extends ThrownTrident {
             if (owner instanceof Player p && !AnvilOfJusticeItem.isValidTarget(target, p)) {
                 return;
             }
-            float baseDamage = this.level().getGameRules().getInt(ModGameRules.ANVIL_DAMAGE) * this.damageMultiplier;
+            float baseDamage = this.level().getGameRules().getInt(ModGameRules.SPEAR_DAMAGE) * this.damageMultiplier;
             target.hurt(this.damageSources().trident(this, owner), baseDamage);
             this.playSound(SoundEvents.TRIDENT_HIT, 1.0F, 1.1F);
             if (!this.level().isClientSide) {

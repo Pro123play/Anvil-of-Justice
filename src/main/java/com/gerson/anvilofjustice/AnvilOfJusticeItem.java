@@ -100,6 +100,28 @@ public class AnvilOfJusticeItem extends Item {
                 && stack.getTag().getBoolean("MeleeMode");
     }
 
+    public static boolean isGersonStandWeapon(ItemStack stack) {
+        if (!(stack.getItem() instanceof AnvilOfJusticeItem item)) return false;
+        AnvilTier eff = item.getEffectiveTier();
+        return eff == AnvilTier.REQUIEM || eff == AnvilTier.UNDYING || eff == AnvilTier.HAMMER || eff == AnvilTier.TRUE;
+    }
+
+    public static boolean isSpearWeapon(ItemStack stack) {
+        return stack.getItem() instanceof SpearOfJusticeItem
+                || (stack.getItem() instanceof AnvilOfJusticeItem item && item.getEffectiveTier() == AnvilTier.SPEAR);
+    }
+
+    public static boolean isDualStandActive(LivingEntity entity) {
+        if (entity == null) return false;
+        ItemStack main = entity.getMainHandItem();
+        ItemStack off = entity.getOffhandItem();
+        return (isGersonStandWeapon(main) && isSpearWeapon(off))
+                || (isSpearWeapon(main) && isGersonStandWeapon(off));
+    }
+
+    public static float getDualStandStatMultiplier(LivingEntity entity) {
+        return isDualStandActive(entity) ? (float) AnvilConfig.DUAL_STAND_MULTIPLIER.get().value : 1.0F;
+    }
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
@@ -271,7 +293,6 @@ public class AnvilOfJusticeItem extends Item {
     }
 
     public void performAttack(Level level, Player player, boolean isSecondary, boolean autoTarget, boolean isShiftDown) {
-
         if (level.isClientSide || player.getCooldowns().isOnCooldown(this)) return;
 
         AnvilTier eff = getEffectiveTier();
@@ -285,6 +306,7 @@ public class AnvilOfJusticeItem extends Item {
             consumeTrialCharge(heldStack, player);
         }
 
+        float dualMult = getDualStandStatMultiplier(player);
         LivingEntity lockedTarget = autoTarget ? findNearestVisibleTarget(level, player, 40.0D) : null;
 
         if (player instanceof ServerPlayer serverPlayer && shiftActive) {
@@ -331,59 +353,47 @@ public class AnvilOfJusticeItem extends Item {
             double speed = AnvilConfig.THROW_SPEED.get();
 
             if (eff == AnvilTier.NORMAL || eff == AnvilTier.HAMMER) {
-                spawnProjectile(level, player, new Vec3(eyePos.x + look.x, eyePos.y - 0.3, eyePos.z + look.z), look.scale(speed), AnvilTier.NORMAL, 1.0F);
+                spawnProjectile(level, player, new Vec3(eyePos.x + look.x, eyePos.y - 0.3, eyePos.z + look.z), look.scale(speed), AnvilTier.NORMAL, dualMult);
             } else if (eff == AnvilTier.REQUIEM || eff == AnvilTier.SPEAR) {
                 Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize().scale(0.5);
                 Vec3 up = right.cross(look).normalize().scale(0.5);
-                Vec3[] offsets = new Vec3[]{
-                        right.add(up), right.subtract(up),
-                        right.scale(-1).add(up), right.scale(-1).subtract(up)
-                };
+                Vec3[] offsets = new Vec3[]{right.add(up), right.subtract(up), right.scale(-1).add(up), right.scale(-1).subtract(up)};
                 for (Vec3 off : offsets) {
-                    Vec3 pos = eyePos.add(look.scale(1.5)).add(off);
-                    spawnProjectile(level, player, pos, look.scale(speed), eff, 1.0F);
+                    spawnProjectile(level, player, eyePos.add(look.scale(1.5)).add(off), look.scale(speed), eff, dualMult);
                 }
             } else if (eff == AnvilTier.UNDYING) {
                 Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize().scale(0.9);
                 Vec3 up = right.cross(look).normalize().scale(0.9);
-                Vec3[] offsets = new Vec3[]{
-                        Vec3.ZERO, right, right.scale(-1), up, up.scale(-1)
-                };
+                Vec3[] offsets = new Vec3[]{Vec3.ZERO, right, right.scale(-1), up, up.scale(-1)};
                 for (Vec3 off : offsets) {
-                    Vec3 pos = eyePos.add(look.scale(1.6)).add(off);
-                    spawnProjectile(level, player, pos, look.scale(speed * 1.1), eff, 1.0F);
+                    spawnProjectile(level, player, eyePos.add(look.scale(1.6)).add(off), look.scale(speed * 1.1), eff, dualMult);
                 }
             } else {
                 Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize().scale(1.0);
                 Vec3 up = right.cross(look).normalize().scale(1.0);
                 for (int dx = -1; dx <= 1; dx++) {
                     for (int dy = -1; dy <= 1; dy++) {
-                        Vec3 pos = eyePos.add(look.scale(1.8)).add(right.scale(dx)).add(up.scale(dy));
-                        spawnProjectile(level, player, pos, look.scale(speed), eff, 1.0F);
+                        spawnProjectile(level, player, eyePos.add(look.scale(1.8)).add(right.scale(dx)).add(up.scale(dy)), look.scale(speed), eff, dualMult);
                     }
                 }
             }
             level.playSound(null, player.blockPosition(), SoundEvents.TRIDENT_THROW, SoundSource.PLAYERS, 1.0F, eff == AnvilTier.TRUE ? 0.4F : 0.7F);
         } else {
-            Vec3 lookPoint;
-            if (lockedTarget != null) {
-                lookPoint = lockedTarget.position();
-            } else {
-                HitResult hit = player.pick(35.0D, 0.0F, false);
-                lookPoint = hit.getLocation();
-            }
+            Vec3 lookPoint = (lockedTarget != null) ? lockedTarget.position() : player.pick(35.0D, 0.0F, false).getLocation();
             double height = AnvilConfig.SPAWN_HEIGHT.get();
             if (eff == AnvilTier.NORMAL || eff == AnvilTier.HAMMER) {
                 Vec3 targetPos = (lockedTarget != null) ? lockedTarget.position() : findSingleTarget(level, player, lookPoint);
                 JusticeAnvilEntity anvil = new JusticeAnvilEntity(level, targetPos.x, targetPos.y + height, targetPos.z, player, AnvilTier.NORMAL);
+                anvil.setDamageMultiplier(dualMult);
                 level.addFreshEntity(anvil);
             } else {
                 List<Vec3> targets = findGridTargets(level, player, lookPoint, eff, autoTarget);
                 for (Vec3 pos : targets) {
                     if (eff == AnvilTier.SPEAR) {
-                        spawnProjectile(level, player, new Vec3(pos.x, pos.y + height, pos.z), new Vec3(0, -1.8, 0), eff, 1.0F);
+                        spawnProjectile(level, player, new Vec3(pos.x, pos.y + height, pos.z), new Vec3(0, -1.8, 0), eff, dualMult);
                     } else {
                         JusticeAnvilEntity anvil = new JusticeAnvilEntity(level, pos.x, pos.y + height, pos.z, player, eff);
+                        anvil.setDamageMultiplier(dualMult);
                         level.addFreshEntity(anvil);
                     }
                 }
@@ -405,7 +415,7 @@ public class AnvilOfJusticeItem extends Item {
         return lookPoint;
     }
 
-    private List<Vec3> findGridTargets(Level level, Player player, Vec3 center, AnvilTier currentTier, boolean autoTarget) {
+    protected List<Vec3> findGridTargets(Level level, Player player, Vec3 center, AnvilTier currentTier, boolean autoTarget) {
         double searchRadius = (currentTier == AnvilTier.TRUE) ? 11.0D : 9.0D;
         AABB box = new AABB(center, center).inflate(searchRadius);
         List<LivingEntity> mobs = autoTarget

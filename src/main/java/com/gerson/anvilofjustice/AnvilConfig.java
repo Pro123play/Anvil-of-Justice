@@ -15,7 +15,20 @@ public class AnvilConfig {
     public enum StandType { WITH_HELMET, NO_HELMET }
     public enum AnvilCleanupMode { ONLY_MOD_ANVILS, ALL_ANVILS }
     public enum UndyneStandVisibility { ALWAYS, ATTACK_ONLY }
+    public enum DualStandMultiplier {
+        X1_0(1.0D), X1_5(1.5D), X2_0(2.0D), X2_5(2.5D), X3_0(3.0D),
+        X3_5(3.5D), X4_0(4.0D), X4_5(4.5D), X5_0(5.0D);
 
+        public final double value;
+        DualStandMultiplier(double value) { this.value = value; }
+    }
+    public static final ForgeConfigSpec.EnumValue<DualStandMultiplier> DUAL_STAND_MULTIPLIER;
+    public static final ForgeConfigSpec.IntValue SPEAR_COOLDOWN_TICKS;
+    public static final ForgeConfigSpec.DoubleValue SPEAR_THROW_SPEED;
+    public static final ForgeConfigSpec.DoubleValue SPEAR_SPAWN_HEIGHT;
+    public static final ForgeConfigSpec.IntValue SPEAR_BARRAGE_COUNT;
+    public static final ForgeConfigSpec.IntValue SPEAR_TIME_STOP_TICKS;
+    public static final ForgeConfigSpec.DoubleValue SPEAR_TIME_STOP_RADIUS;
     public static final ForgeConfigSpec.EnumValue<NormalMusicMode> NORMAL_MUSIC_MODE;
     public static final ForgeConfigSpec.ConfigValue<String> CUSTOM_NORMAL_MUSIC_PATH;
     public static final ForgeConfigSpec.EnumValue<RequiemMusicMode> REQUIEM_MUSIC_MODE;
@@ -59,49 +72,53 @@ public class AnvilConfig {
     static {
         BUILDER.push("Customisation");
 
-        BREAKABLE_BLOCKS_IN_FLIGHT = BUILDER.comment("Список ID блоков или тегов (#...), которые наковальня ломает в полёте.")
+        HAMMER_MELEE_DAMAGE = BUILDER.comment("Урон Hammer of Justice в режиме ближнего боя (меча).")
+                .defineInRange("hammerMeleeDamage", 11.0, 1.0, 100.0);
+        DUAL_STAND_MULTIPLIER = BUILDER.comment("Множитель статов при парном ношении оружия Герсона и Андайн (X1_0 - X5_0).")
+                .defineEnum("dualStandMultiplier", DualStandMultiplier.X2_0);
+        UNDYNE_STAND_VISIBILITY = BUILDER.comment("Отображение Стенда Андайн: ALWAYS или ATTACK_ONLY.")
+                .defineEnum("undyneStandVisibility", UndyneStandVisibility.ALWAYS);
+        UNDYNE_STAND_HEAD_TRACKING = BUILDER.comment("Поворачивать ли шлем Стенда Андайн вслед за взглядом игрока.")
+                .define("undyneStandHeadTracking", true);
+        STAND_TYPE = BUILDER.comment("Внешний вид Стенда Герсона: WITH_HELMET или NO_HELMET.")
+                .defineEnum("standType", StandType.WITH_HELMET);
+        STAND_ANIM_DURATION_TICKS = BUILDER.comment("Длительность анимации удара Стенда в тиках.")
+                .defineInRange("standAnimationDurationTicks", 7, 3, 40);
+        ANVIL_CLEANUP_MODE = BUILDER.comment("Режим очистки наковален: ONLY_MOD_ANVILS или ALL_ANVILS.")
+                .defineEnum("anvilCleanupMode", AnvilCleanupMode.ONLY_MOD_ANVILS);
+        BREAKABLE_BLOCKS_IN_FLIGHT = BUILDER.comment("Список ID блоков или тегов (#...), которые снаряды ломают в полёте.")
                 .defineListAllowEmpty("breakableBlocksInFlight",
                         List.of("#minecraft:leaves", "minecraft:bamboo", "minecraft:bamboo_sapling",
                                 "#minecraft:flowers", "minecraft:grass", "minecraft:tall_grass",
                                 "minecraft:fern", "minecraft:large_fern", "minecraft:vine", "minecraft:snow"),
                         obj -> obj instanceof String);
-        FLIGHT_BREAK_BLACKLIST = BUILDER.comment("Чёрный список блоков (ID или тег #...), которые наковальня НИКОГДА не сломает в полёте.")
+        FLIGHT_BREAK_BLACKLIST = BUILDER.comment("Чёрный список блоков (ID или тег #...), которые снаряды НИКОГДА не сломают.")
                 .defineListAllowEmpty("flightBreakBlacklist",
                         List.of("minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch",
                                 "minecraft:soul_wall_torch", "minecraft:redstone_torch", "minecraft:redstone_wall_torch"),
                         obj -> obj instanceof String);
-        ANVIL_CLEANUP_MODE = BUILDER.comment("Режим очистки наковален: ONLY_MOD_ANVILS (только наковальни мода) или ALL_ANVILS (любые наковальни в месте падения).")
-                .defineEnum("anvilCleanupMode", AnvilCleanupMode.ONLY_MOD_ANVILS);
-        HAMMER_MELEE_DAMAGE = BUILDER.comment("Урон Hammer of Justice в режиме ближнего боя (меча).")
-                .defineInRange("hammerMeleeDamage", 11.0, 1.0, 100.0);
-        UNDYNE_STAND_VISIBILITY = BUILDER.comment("Отображение Стенда Андайн: ALWAYS (всегда при удержании копья) или ATTACK_ONLY (только при атаках).")
-                .defineEnum("undyneStandVisibility", UndyneStandVisibility.ALWAYS);
-        UNDYNE_STAND_HEAD_TRACKING = BUILDER.comment("Поворачивать ли шлем Стенда Андайн вслед за взглядом игрока.")
-                .define("undyneStandHeadTracking", true);
-        STAND_TYPE = BUILDER.comment("Внешний вид Стенда: WITH_HELMET или NO_HELMET.")
-                .defineEnum("standType", StandType.WITH_HELMET);
         PARTICLE_MULTIPLIER = BUILDER.comment("Множитель частиц (0.0 = отключить, 1.0 = норма, до 3.0 = ярко).")
                 .defineInRange("particleMultiplier", 1.0, 0.0, 3.0);
-        PLAY_ANVIL_BREAK_SOUND = BUILDER.comment("Звук поломки наковальни при исчезновении.")
-                .define("playAnvilBreakSound", true);
-        PLAY_ANVIL_LAND_SOUND = BUILDER.comment("Звон приземления наковальни.")
-                .define("playAnvilLandSound", true);
         OBTAIN_MESSAGE_SECONDS = BUILDER.comment("Время показа текста при первом получении (сек).")
                 .defineInRange("obtainMessageDurationSeconds", 15, 3, 60);
-        COOLDOWN_TICKS = BUILDER.comment("Перезарядка между атаками (в тиках).")
-                .defineInRange("cooldownTicks", 10, 0, 200);
-        SPAWN_HEIGHT = BUILDER.comment("Высота спавна наковальни над целью.")
-                .defineInRange("spawnHeight", 12.0, 3.0, 50.0);
-        THROW_SPEED = BUILDER.comment("Скорость полёта снарядов при броске по прямой.")
-                .defineInRange("throwSpeed", 2.8, 0.5, 10.0);
-        SPEAR_DESPAWN_TICKS = BUILDER.comment("Время жизни упавшего Копья до исчезновения (в тиках: 20 = 1 сек).")
-                .defineInRange("spearDespawnTicks", 100, 10, 1200);
         PROTECT_TAMED_PETS = BUILDER.comment("Не атаковать прирученных питомцев.")
                 .define("protectTamedPets", true);
         IGNORED_MOBS = BUILDER.comment("Список ID игнорируемых мобов.")
                 .defineListAllowEmpty("ignoredMobs",
                         List.of("minecraft:villager", "minecraft:iron_golem", "minecraft:wandering_trader"),
                         obj -> obj instanceof String);
+
+        BUILDER.push("Anvil Settings");
+        PLAY_ANVIL_BREAK_SOUND = BUILDER.comment("Звук поломки наковальни при исчезновении.")
+                .define("playAnvilBreakSound", true);
+        PLAY_ANVIL_LAND_SOUND = BUILDER.comment("Звон приземления наковальни.")
+                .define("playAnvilLandSound", true);
+        COOLDOWN_TICKS = BUILDER.comment("Перезарядка между атаками наковален (в тиках).")
+                .defineInRange("cooldownTicks", 10, 0, 200);
+        SPAWN_HEIGHT = BUILDER.comment("Высота спавна наковальни над целью.")
+                .defineInRange("spawnHeight", 12.0, 3.0, 50.0);
+        THROW_SPEED = BUILDER.comment("Скорость полёта наковален при броске по прямой.")
+                .defineInRange("throwSpeed", 2.8, 0.5, 10.0);
         TIME_STOP_TICKS = BUILDER.comment("Длительность остановки времени (в тиках).")
                 .defineInRange("timeStopDurationTicks", 50, 10, 400);
         TIME_STOP_RADIUS = BUILDER.comment("Радиус остановки времени вокруг игрока (блоки).")
@@ -118,10 +135,26 @@ public class AnvilConfig {
                 .defineInRange("ringAnvilCount", 12, 4, 36);
         UNDYING_WILL_COOLDOWN_SECONDS = BUILDER.comment("Перезарядка спасения от смерти (сек).")
                 .defineInRange("undyingWillCooldownSeconds", 60, 5, 600);
-        STAND_ANIM_DURATION_TICKS = BUILDER
-                .comment("Длительность анимации удара Стенда в тиках (меньше = быстрее удар: 5 = молниеносно, 8 = стандарт, 20 = медленно).")
-                .defineInRange("standAnimationDurationTicks", 7, 3, 40);
-        BUILDER.pop();
+        BUILDER.pop(); // закрываем Anvil Settings
+
+        BUILDER.push("Spear Settings");
+        SPEAR_COOLDOWN_TICKS = BUILDER.comment("Перезарядка между атаками Копья Правосудия (в тиках).")
+                .defineInRange("spearCooldownTicks", 10, 0, 200);
+        SPEAR_THROW_SPEED = BUILDER.comment("Скорость полёта Копья Правосудия при броске.")
+                .defineInRange("spearThrowSpeed", 3.0, 0.5, 10.0);
+        SPEAR_SPAWN_HEIGHT = BUILDER.comment("Высота спавна падающих копий над целью.")
+                .defineInRange("spearSpawnHeight", 12.0, 3.0, 50.0);
+        SPEAR_DESPAWN_TICKS = BUILDER.comment("Время жизни упавшего Копья до исчезновения (в тиках: 20 = 1 сек).")
+                .defineInRange("spearDespawnTicks", 100, 10, 1200);
+        SPEAR_BARRAGE_COUNT = BUILDER.comment("Количество копий в шквале Стенда Андайн.")
+                .defineInRange("spearBarrageCount", 8, 2, 30);
+        SPEAR_TIME_STOP_TICKS = BUILDER.comment("Длительность остановки времени Копья Правосудия (в тиках).")
+                .defineInRange("spearTimeStopDurationTicks", 50, 10, 400);
+        SPEAR_TIME_STOP_RADIUS = BUILDER.comment("Радиус остановки времени Копья Правосудия (блоки).")
+                .defineInRange("spearTimeStopRadius", 8.0, 2.0, 30.0);
+        BUILDER.pop(); // закрываем Spear of Justice Settings
+
+        BUILDER.pop(); // закрываем Customisation!
 
         BUILDER.push("Music Settings");
         NORMAL_MUSIC_MODE = BUILDER.defineEnum("normalMusicMode", NormalMusicMode.ORIG);
@@ -132,13 +165,10 @@ public class AnvilConfig {
         CUSTOM_UNDYING_MUSIC_PATH = BUILDER.define("customUndyingMusicPath", "");
         SECRET_MUSIC_MODE = BUILDER.defineEnum("secretMusicMode", SecretMusicMode.ANTIENT);
         CUSTOM_SECRET_MUSIC_PATH = BUILDER.define("customSecretMusicPath", "");
-        SPEAR_MUSIC_MODE = BUILDER.comment("PLACEHOLDER (без музыки) или CUSTOM (свой .ogg).")
-                .defineEnum("spearMusicMode", SpearMusicMode.PLACEHOLDER);
+        SPEAR_MUSIC_MODE = BUILDER.defineEnum("spearMusicMode", SpearMusicMode.PLACEHOLDER);
         CUSTOM_SPEAR_MUSIC_PATH = BUILDER.define("customSpearMusicPath", "");
-        HAMMER_MUSIC_MODE = BUILDER.comment("Режим музыки для Hammer of Justice: ORIG или CUSTOM.")
-                .defineEnum("hammerMusicMode", NormalMusicMode.ORIG);
+        HAMMER_MUSIC_MODE = BUILDER.defineEnum("hammerMusicMode", NormalMusicMode.ORIG);
         CUSTOM_HAMMER_MUSIC_PATH = BUILDER.define("customHammerMusicPath", "");
-
         BUILDER.pop();
 
         BUILDER.push("Debug (Danger Zone)");
@@ -191,6 +221,13 @@ public class AnvilConfig {
                 "minecraft:fern", "minecraft:large_fern", "minecraft:vine", "minecraft:snow"));
         FLIGHT_BREAK_BLACKLIST.set(List.of("minecraft:torch", "minecraft:wall_torch", "minecraft:soul_torch",
                 "minecraft:soul_wall_torch", "minecraft:redstone_torch", "minecraft:redstone_wall_torch"));
+        DUAL_STAND_MULTIPLIER.set(DualStandMultiplier.X2_0);
+        SPEAR_COOLDOWN_TICKS.set(10);
+        SPEAR_THROW_SPEED.set(3.0);
+        SPEAR_SPAWN_HEIGHT.set(12.0);
+        SPEAR_BARRAGE_COUNT.set(8);
+        SPEAR_TIME_STOP_TICKS.set(50);
+        SPEAR_TIME_STOP_RADIUS.set(8.0);
         SPEC.save();
     }
 }
