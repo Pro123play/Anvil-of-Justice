@@ -70,7 +70,7 @@ for ideas/suggestions, bug reports and feedback there's my discord server ( [aut
 
 Creating videos about the mod or including it in modpacks is welcome; I’d be happy if my mod proves interesting to your audience. Please keep in mind, however, that I am not a programmer, and this is my first mod.
 
-**_A little teaser for the future: _**
+**_A little teaser for the future:_**
 **The Anvil of Justice: Extras** is currently in development, adding new bosses, story elements, structures, and content. it'll be released separately because this mod is about combat, while extras are about everything else 
 
 ⚠️ _**known issues & incompatibilities**_
@@ -170,7 +170,7 @@ Gerson_Boom или Undine
 
 сьемка видео о моде и создание модпаков приветствуется, буду рад если мой мод окажется интересен аудитории. но пожалуйста не забывайте, я не программист и это мой первый мод.
 
-**_Небольшая удочка  на будущее: _**
+**_Небольшая удочка  на будущее:_**
 В настоящее время ведётся разработка дополнения **The Anvil of Justice: Extras**, которое привнесёт в игру новых боссов, сюжетные элементы, постройки и прочий контент. Оно будет выпущено отдельно, поскольку основной мод посвящён сражениям, а extras — всему остальному.
 
 ⚠️ _**известные проблемы и несовместимости**_
