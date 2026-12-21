@@ -52,7 +52,7 @@ Gerson_Boom or Undine
 
 </details>
 or you can cheat through /give command and itll ruin the vibe im trying to get going.
-In a future update, I might add a reaction for my own username as well and made all mod content have it's own tab in creative menu,but its just plans for future
+In a future update, I might add a reaction for my own username as well and made all mod content have it's own tab in creative menu,but its just plans for future.
 
 ⚙️ **_Gamerules_**
 
