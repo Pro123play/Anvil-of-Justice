@@ -43,6 +43,17 @@ Try renaming a regular Anvil in an Anvil with the exact names of the weapons if 
 
 </details>
 
+**Don't forget that not all content appears in the creative menu**. Use the command `/anvilofjustice password` to enter the names of legendary heroes and receive a reward (in English).
+
+<details>
+<summary>Spoiler</summary>
+
+Gerson_Boom or Undine
+
+</details>
+or you can cheat through /give command and itll ruin the vibe im trying to get going.
+In a future update, I might add a reaction for my own username as well and made all mod content have it's own tab in creative menu,but its just plans for future
+
 ⚙️ **_Gamerules_**
 
 *   `anvilOfJusticeDamage` — Base damage dealt by falling anvils.
@@ -58,6 +69,9 @@ lets set the rules: if you take anything from my mod (or fork it) you give credi
 for ideas/suggestions, bug reports and feedback there's my discord server ( [autor's discord server](https://discord.gg/72YDxrkkZp) ). even if im rarely online (reasons: IRL job aned personal reasons) i'll see it anyway. free to ping me once if anything require immidiate attention
 
 Creating videos about the mod or including it in modpacks is welcome; I’d be happy if my mod proves interesting to your audience. Please keep in mind, however, that I am not a programmer, and this is my first mod.
+
+**_A little teaser for the future: _**
+**The Anvil of Justice: Extras** is currently in development, adding new bosses, story elements, structures, and content. it'll be released separately because this mod is about combat, while extras are about everything else 
 
 ⚠️ _**known issues & incompatibilities**_
 
@@ -131,6 +145,17 @@ Anvil of Justice — это боевой мод на Forge для Minecraft 1.20
 
 </details>
 
+**не забывайте что не весь контент отображается в меню креатива**. используйте команду  `/anvilofjustice password` чтобы сказать имена легендарных героев и получить награду (на английском)
+<details>
+<summary>Spoiler</summary>
+
+Gerson_Boom или Undine
+
+</details>
+ну или считерить через /give и испортить вайб и атмосферу которую я пытаюсь сделать.
+в будущем обновлении сделаю реакцию и на свой ник может быть, а ещё — сделаю так, чтобы весь контент из модов отображался на отдельной вкладке в творческом меню, но пока это только планы на будущее
+
+
 ⚙️ _**Игровые правила (Gamerules)**_
 
 -   `anvilOfJusticeDamage` — базовый урон от падающих наковален.
@@ -144,6 +169,9 @@ Anvil of Justice — это боевой мод на Forge для Minecraft 1.20
 Для идей, предложений, сообщений об ошибках и обратной связи есть мой Discord-сервер ( [дискорд автора](https://discord.gg/72YDxrkkZp) ). Даже если я редко бываю онлайн (из-за работы в реальной жизни и личных обстоятельств), я всё равно всё увижу. Если что-то требует срочного внимания, можете смело меня упомянуть (пингануть).
 
 сьемка видео о моде и создание модпаков приветствуется, буду рад если мой мод окажется интересен аудитории. но пожалуйста не забывайте, я не программист и это мой первый мод.
+
+**_Небольшая удочка  на будущее: _**
+В настоящее время ведётся разработка дополнения **The Anvil of Justice: Extras**, которое привнесёт в игру новых боссов, сюжетные элементы, постройки и прочий контент. Оно будет выпущено отдельно, поскольку основной мод посвящён сражениям, а extras — всему остальному.
 
 ⚠️ _**известные проблемы и несовместимости**_
 
