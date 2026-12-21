@@ -43,7 +43,7 @@ Try renaming a regular Anvil in an Anvil with the exact names of the weapons if 
 
 </details>
 
-**Don't forget that not all content appears in the creative menu**. Use the command `/anvilofjustice password` to enter the names of legendary heroes and receive a reward (in English).
+**Don't forget that not all content appears in the creative menu**. Use the command `/anvilofjustice password` to enter the names of legendary heroes and receive a reward.
 
 <details>
 <summary>Spoiler</summary>
