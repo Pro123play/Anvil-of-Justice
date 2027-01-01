@@ -74,5 +74,13 @@
   "gamerule.anvilOfJusticeMissStayTicks": "[Anvil of Justice] Время блока при промахе (тики)",
   "gamerule.anvilOfJusticeMissStayTicks.description": "Сколько тиков наковальня стоит, если никого не убила.",
   "gamerule.anvilOfJusticePlaceOnMiss": "[Anvil of Justice] Ставить блок при промахе",
-  "gamerule.anvilOfJusticePlaceOnMiss.description": "Если выключено, при пустом попадании наковальня не ставится как блок, а сразу исчезает."
+  "gamerule.anvilOfJusticePlaceOnMiss.description": "Если выключено, при пустом попадании наковальня не ставится как блок, а сразу исчезает.",
+  "creativetab.anvilofjustice": "Anvil of Justice",
+  "item.anvilofjustice.unlock_everything": "Открыть весь контент",
+  "item.anvilofjustice.hide_spoilers": "Закрыть спойлерный контент",
+  "tooltip.anvilofjustice.unlock_everything": "Это откроет весь контент мода для творческого режима, но это испортит вайб и покажет все спойлеры.",
+  "tooltip.anvilofjustice.hide_spoilers": "Вернуть как было",
+  "screen.anvilofjustice.unlock_confirm.title": "Открыть весь контент?",
+  "screen.anvilofjustice.unlock_confirm.body": "Вы ТОЧНО уверены, что хотите открыть весь контент? Вы всегда можете сбросить прогресс / скрыть назад через /anvilofjustice debug reset"
+
 }

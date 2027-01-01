@@ -34,6 +34,15 @@ public class ModItems {
     public static final RegistryObject<Item> TRIAL_SPEAR_OF_JUSTICE = ITEMS.register("trial_spear_of_justice",
             () -> new SpearOfJusticeItem(AnvilOfJusticeItem.AnvilTier.TRIAL_SPEAR));
 
+    public static final RegistryObject<Item> UNLOCK_EVERYTHING = ITEMS.register("unlock_everything",
+            () -> new CreativeSpoilerToggleItem(true));
+
+    public static final RegistryObject<Item> HIDE_SPOILERS = ITEMS.register("hide_spoilers",
+            () -> new CreativeSpoilerToggleItem(false));
+
+    public static final RegistryObject<Item> CREATIVE_SPACER = ITEMS.register("creative_spacer",
+            () -> new CreativeSpoilerToggleItem(false, true));
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

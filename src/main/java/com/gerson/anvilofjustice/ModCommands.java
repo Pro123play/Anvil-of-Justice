@@ -19,6 +19,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -133,7 +134,8 @@ public class ModCommands {
         String[] flagKeys = {
                 "anvilofjustice_obtained_normal", "anvilofjustice_obtained_requiem", "anvilofjustice_obtained_undying",
                 "anvilofjustice_obtained_true", "anvilofjustice_obtained_hammer", "anvilofjustice_obtained_spear",
-                "pwd_uses_gerson", "pwd_uses_undine", "unlocked_recipe_true", "unlocked_recipe_spear"
+                "pwd_uses_gerson", "pwd_uses_undine", "unlocked_recipe_true", "unlocked_recipe_spear",
+                "creative_spoilers_unlocked"
         };
 
         for (ServerPlayer player : targets) {
@@ -162,6 +164,9 @@ public class ModCommands {
                     }
                 }
             }
+
+            ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+                    new ToggleCreativeSpoilersPacket(false));
         }
 
         if (targets.size() == 1) {

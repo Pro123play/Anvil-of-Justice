@@ -8,6 +8,7 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.PacketDistributor;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +32,7 @@ public class SecretRecipeHider {
 
         boolean unlockedTrue = persisted.getBoolean("unlocked_recipe_true");
         boolean unlockedSpear = persisted.getBoolean("unlocked_recipe_spear");
+        boolean creativeSpoilers = persisted.getBoolean("creative_spoilers_unlocked");
 
         List<Recipe<?>> toRevoke = new ArrayList<>();
         if (!unlockedTrue) {
@@ -39,9 +41,11 @@ public class SecretRecipeHider {
         if (!unlockedSpear) {
             player.server.getRecipeManager().byKey(SPEAR_RECIPE).ifPresent(toRevoke::add);
         }
-
         if (!toRevoke.isEmpty()) {
             player.resetRecipes(toRevoke);
         }
+
+        ModNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+                new ToggleCreativeSpoilersPacket(creativeSpoilers));
     }
 }

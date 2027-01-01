@@ -75,5 +75,13 @@
   "gamerule.anvilOfJusticeMissStayTicks": "[Anvil of Justice] Block Stay Time on Miss (ticks)",
   "gamerule.anvilOfJusticeMissStayTicks.description": "How many ticks the anvil stays placed if it didn't kill anything.",
   "gamerule.anvilOfJusticePlaceOnMiss": "[Anvil of Justice] Place Block on Miss",
-  "gamerule.anvilOfJusticePlaceOnMiss.description": "If disabled, the anvil will break immediately on a miss instead of placing a block."
+  "gamerule.anvilOfJusticePlaceOnMiss.description": "If disabled, the anvil will break immediately on a miss instead of placing a block.",
+  "creativetab.anvilofjustice": "Anvil of Justice",
+  "item.anvilofjustice.unlock_everything": "Unlock Everything",
+  "item.anvilofjustice.hide_spoilers": "Hide Spoiler Content",
+  "tooltip.anvilofjustice.unlock_everything": "This will unlock all mod content for Creative mode, but it will ruin the vibe and reveal all spoilers.",
+  "tooltip.anvilofjustice.hide_spoilers": "Revert back to default",
+  "screen.anvilofjustice.unlock_confirm.title": "Unlock All Content?",
+  "screen.anvilofjustice.unlock_confirm.body": "Are you SURE you want to unlock all content? You can always reset progress / hide it back via /anvilofjustice debug reset"
+
 }

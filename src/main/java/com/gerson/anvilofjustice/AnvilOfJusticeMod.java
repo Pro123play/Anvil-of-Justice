@@ -1,8 +1,6 @@
 package com.gerson.anvilofjustice;
 
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -18,12 +16,12 @@ public class AnvilOfJusticeMod {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModItems.ITEMS.register(modEventBus);
+        ModCreativeTabs.CREATIVE_TABS.register(modEventBus);
         ModSounds.SOUNDS.register(modEventBus);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, AnvilConfig.SPEC);
 
         modEventBus.addListener(this::commonSetup);
-        modEventBus.addListener(this::addCreative);
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -32,13 +30,5 @@ public class AnvilOfJusticeMod {
             ModGameRules.register();
             ModNetwork.register();
         });
-    }
-
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
-            event.accept(ModItems.ANVIL_OF_JUSTICE);
-            event.accept(ModItems.ANVIL_OF_JUSTICE_REQUIEM);
-            event.accept(ModItems.UNDYING_ANVIL_OF_JUSTICE);
-        }
     }
 }

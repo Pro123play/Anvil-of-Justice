@@ -18,6 +18,7 @@ public class ModNetwork {
         CHANNEL.registerMessage(id++, AttackPacket.class, AttackPacket::encode, AttackPacket::decode, AttackPacket::handle);
         CHANNEL.registerMessage(id++, ShowObtainOverlayPacket.class, ShowObtainOverlayPacket::encode, ShowObtainOverlayPacket::decode, ShowObtainOverlayPacket::handle);
         CHANNEL.registerMessage(id++, ToggleHammerModePacket.class, ToggleHammerModePacket::encode, ToggleHammerModePacket::decode, ToggleHammerModePacket::handle);
+        CHANNEL.registerMessage(id++, ToggleCreativeSpoilersPacket.class, ToggleCreativeSpoilersPacket::encode, ToggleCreativeSpoilersPacket::decode, ToggleCreativeSpoilersPacket::handle);
 
     }
 }
